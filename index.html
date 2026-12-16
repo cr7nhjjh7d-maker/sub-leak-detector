@@ -941,6 +941,8 @@ html[data-theme="light"] .bignum { color: #0A7F72; }
   * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 </style>
+
+
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -1010,6 +1012,7 @@ html[data-pu] .pu-selectable{
   font-family:var(--f-read, 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
   -webkit-user-select:none; user-select:none;
 }
+#puBar[hidden], #puBar #puTop[hidden]{ display:none !important; }
 #puBar .pu-ic{
   flex:0 0 auto; width:44px; height:44px; min-width:44px;
   display:grid; place-items:center;
@@ -3585,6 +3588,8 @@ html[data-pu] .pu-selectable{
 })();
 
 </script>
+
+
 <!--PU-BODY-->
 <script id="pu-js">
 window.PU_CFG={"app": "sld", "hide": ["#langBtn", "#themeBtn"]};
@@ -4025,10 +4030,18 @@ window.PU_CFG={"app": "sld", "hide": ["#langBtn", "#themeBtn"]};
   }
   function updVisible() {
     if (!bar || !CFG.visibleWhen) return;
-    var show = true;
-    try { show = !!W[CFG.visibleWhen](); } catch (e) { show = true; }
-    bar.hidden = !show;
-    if (btnOpen && btnOpen.id === 'puOpen') btnOpen.setAttribute('aria-expanded', show && !wrap.hidden ? 'true' : 'false');
+    if (updVisible.busy) return;          /* 옵저버 재진입 방지 */
+    updVisible.busy = true;
+    try {
+      var show = true;
+      try { show = !!W[CFG.visibleWhen](); } catch (e) { show = true; }
+      /* 같은 값을 다시 쓰면 setAttribute 가 다시 mutation 을 만들어 무한 루프가 된다 → 값이 바뀔 때만 */
+      if (bar.hidden === show) bar.hidden = !show;
+      if (btnOpen && btnOpen.id === 'puOpen') {
+        var ex = (show && !wrap.hidden) ? 'true' : 'false';
+        if (btnOpen.getAttribute('aria-expanded') !== ex) btnOpen.setAttribute('aria-expanded', ex);
+      }
+    } finally { updVisible.busy = false; }
   }
 
   function init() {
