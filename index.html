@@ -1,0 +1,3378 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A1118">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>구독 누수 탐지기</title>
+<meta name="description" content="새는 구독·고정비를 한눈에 진단하고, 해지 전 체크와 공식 해지 경로, 결제일 D-3 알림, 1년 절약 시뮬레이터까지 한 화면에. 4개국어, 로그인·서버 없음.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="누수 탐지기">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sub Leak Detector">
+<meta property="og:title" content="구독 누수 탐지기 — 새는 구독·고정비 진단">
+<meta property="og:description" content="새는 구독·고정비를 진단하고 해지 전 체크·공식 해지 경로·결제일 D-3 알림·1년 절약 시뮬레이터까지. 4개국어, 로그인 없음.">
+<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/sub-leak-detector/">
+<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/sub-leak-detector/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="구독 누수 탐지기 — 새는 구독·고정비 진단">
+<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/sub-leak-detector/og-image.png">
+
+<script>
+(function(){try{var t=localStorage.getItem('sld.ui');if(t){t=JSON.parse(t);}if(t&&(t.theme==='light'||t.theme==='dark')){document.documentElement.setAttribute('data-theme',t.theme);}else{document.documentElement.setAttribute('data-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');}if(t&&(t.lang==='en'||t.lang==='ja'||t.lang==='zh'||t.lang==='ko')){document.documentElement.lang=t.lang;} }catch(e){}})();
+</script>
+<style>/* 구독 누수 탐지기 — 스타일 (모바일 우선 · 44px 터치 · 가로 넘침 0 · 다크/라이트) */
+
+:root {
+  --cyan: #23D5C0;
+  --amber: #FFC53D;
+  --coral: #FF6B6B;
+  --blue: #58C4DD;
+  --green: #7BE0A6;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --tap: 44px;
+}
+html[data-theme="dark"] {
+  --bg: #070D13;
+  --bg2: #0A121A;
+  --panel: #101A24;
+  --panel2: #16232F;
+  --line: #24333F;
+  --line2: #2E4050;
+  --ink: #EAF2F6;
+  --muted: #90A5B4;
+  --muted2: #6C8191;
+  --cyan: #23D5C0;
+  --amber: #FFC53D;
+  --coral: #FF6B6B;
+  --shadow: 0 10px 28px rgba(0, 0, 0, .38);
+  --glow: radial-gradient(120% 90% at 18% -10%, rgba(35, 213, 192, .16), transparent 60%);
+}
+html[data-theme="light"] {
+  --bg: #EDF2F2;
+  --bg2: #F6FAF9;
+  --panel: #FFFFFF;
+  --panel2: #F0F6F6;
+  --line: #D2E1E2;
+  --line2: #BDD2D4;
+  --ink: #0B1A22;
+  --muted: #4F6672;
+  --muted2: #6E8590;
+  --cyan: #0C8F80;
+  --amber: #A66A00;
+  --coral: #C7323B;
+  --shadow: 0 8px 22px rgba(11, 32, 40, .09);
+  --glow: radial-gradient(120% 90% at 18% -10%, rgba(12, 143, 128, .12), transparent 62%);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--glow), var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+body, .app { max-width: 100%; }
+img, svg { max-width: 100%; }
+
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 0;
+}
+@media (min-width: 620px) { .app { padding: 20px 20px 0; } }
+
+/* ---------------------------------------------------------------- header */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px 12px;
+}
+.brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.logo {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  display: grid; place-items: center;
+  box-shadow: var(--shadow);
+}
+.logo svg { width: 30px; height: 30px; display: block; }
+.brandtx { min-width: 0; }
+.appname {
+  font-family: 'Do Hyeon', 'Pretendard', system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -.2px;
+}
+.tagline {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.topacts { display: flex; gap: 6px; flex: 0 0 auto; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: linear-gradient(180deg, #2BE3CC, #12B7A5);
+  border-color: transparent;
+  color: #04211D;
+}
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--coral); border-color: var(--line); }
+.btn.wide { width: 100%; margin-top: 10px; }
+.btn.aibtn {
+  width: 100%;
+  text-decoration: none;
+  background: linear-gradient(120deg, rgba(35,213,192,.16), rgba(88,196,221,.14));
+  border-color: var(--line2);
+  color: var(--ink);
+  min-height: 50px;
+}
+.iconbtn {
+  width: var(--tap); height: var(--tap);
+  min-width: var(--tap);
+  display: grid; place-items: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.langbtn { min-width: 64px; padding: 0 10px; font-size: 13px; letter-spacing: .5px; }
+.langbtn svg { width: 9px; height: 6px; opacity: .7; }
+
+/* ------------------------------------------------------------------ tabs */
+.tabs {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 12px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  min-width: 0;
+}
+.tab .tlab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .tico { font-size: 15px; }
+.tab.on { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+
+/* ----------------------------------------------------------------- cards */
+.card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin: 0 0 12px;
+  box-shadow: var(--shadow);
+}
+.cardhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: 'Do Hyeon', 'Pretendard', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .1px;
+}
+.h2 > span:first-child { font-size: 15px; }
+.pill {
+  flex: 0 0 auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted2);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ hero */
+.hero { padding: 16px 14px 12px; overflow: hidden; }
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 136px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+@media (min-width: 460px) {
+  .hero-top { grid-template-columns: minmax(0, 168px) minmax(0, 1fr); gap: 16px; }
+}
+.gauge { position: relative; min-width: 0; }
+.gaugesvg { width: 100%; height: auto; display: block; }
+#gaugeNeedle { transition: transform .6s cubic-bezier(.22, .9, .28, 1); transform-origin: 110px 110px; }
+#gaugeArc { transition: stroke-dasharray .6s ease, stroke .4s ease; }
+.leakcol { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.hlab { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.greadout { display: flex; align-items: baseline; gap: 4px; }
+.greadout b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(30px, 9vw, 38px);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: -1px;
+}
+.greadout .gmax { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted2); }
+.greadout.lv-low b { color: var(--cyan); }
+.greadout.lv-mid b { color: var(--amber); }
+.greadout.lv-high b { color: var(--coral); }
+.leakbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  margin-top: 2px;
+}
+.leakbadge.lv-low { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 45%, transparent); }
+.leakbadge.lv-mid { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, transparent); }
+.leakbadge.lv-high { color: var(--coral); border-color: color-mix(in srgb, var(--coral) 50%, transparent); background: color-mix(in srgb, var(--coral) 12%, var(--panel2)); }
+.gaugelvl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.stat {
+  min-width: 0;
+  padding: 9px 11px;
+  border-radius: var(--r-md);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+.stat.main { grid-column: 1 / -1; }
+.stathead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stat b {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(16px, 4.8vw, 20px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.stat.main b.big {
+  font-size: clamp(27px, 8.4vw, 38px);
+  letter-spacing: -1.2px;
+  margin-top: 1px;
+}
+.itemsn { font-size: 10.5px; color: var(--muted2); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- alerts */
+.warnbox { margin: 0 0 12px; }
+.warnhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 2px 8px;
+}
+.warnacts { display: flex; gap: 6px; flex-wrap: wrap; }
+.minibtn {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.minibtn:active { background: var(--panel2); }
+.alerts { display: grid; gap: 8px; }
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.alert.k-rare { border-left-color: var(--coral); }
+.alert.k-dup { border-left-color: var(--amber); }
+.alert.k-annual { border-left-color: var(--blue); }
+.alert.k-day { border-left-color: var(--green); }
+.alert.k-none { border-left-color: var(--line2); }
+.alert .aico { font-size: 17px; line-height: 1.2; }
+.alert .abody { min-width: 0; }
+.alert h3 { margin: 0 0 2px; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.alert p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font-family: 'Pretendard', system-ui, sans-serif;
+}
+.alert p b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------- equivalence */
+.eqrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.eqchip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 4px;
+  border-radius: var(--r-sm);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  text-align: center;
+  min-width: 0;
+}
+.eqchip .eico { font-size: 16px; }
+.eqchip b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.eqchip span.elab { font-size: 10px; color: var(--muted2); line-height: 1.3; overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------------ donut */
+.donutwrap { position: relative; display: grid; place-items: center; margin: 2px auto 6px; max-width: 210px; }
+#donut { width: 100%; height: auto; display: block; }
+.donutcenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.donutcenter b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.donutcenter span { font-size: 9.5px; color: var(--muted2); }
+.catbars { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 7px; }
+.catbar { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.catbar .cdot { width: 8px; height: 8px; border-radius: 3px; }
+.catbar .cname { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catbar .camt {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.catbar .cbar {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--panel2);
+  overflow: hidden;
+  margin-top: -2px;
+}
+.catbar .cbar i { display: block; height: 100%; border-radius: 3px; }
+
+/* -------------------------------------------------------------------- add */
+.exrow { margin-bottom: 10px; }
+.exlabel { display: block; font-size: 11px; color: var(--muted2); margin-bottom: 5px; font-weight: 700; }
+.exchips { display: flex; gap: 6px; flex-wrap: wrap; }
+.exchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  max-width: 100%;
+}
+.exchip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exchip:active { border-style: solid; }
+.cattabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  margin: 2px 0 0;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cattabs::-webkit-scrollbar { display: none; }
+.cattab {
+  flex: 0 0 auto;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cattab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.catgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 380px) { .catgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 620px) { .catgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.svcbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  touch-action: manipulation;
+}
+.svcbtn:active { border-color: var(--cyan); }
+.svcbtn.added { opacity: .45; }
+.svcbtn .svcdot { width: 7px; height: 7px; border-radius: 2px; flex: 0 0 auto; }
+.svcbtn .svctx { min-width: 0; display: flex; flex-direction: column; }
+.svcbtn .svcname {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.svcbtn .svcprice {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--muted2);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------- form */
+.cform { margin-top: 10px; display: grid; gap: 8px; }
+.frow { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.frow2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.flab { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.fin {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+select.fin { -webkit-appearance: none; appearance: none; background-image: none; }
+.fin:focus-visible, .btn:focus-visible, .tab:focus-visible, .minibtn:focus-visible, .svcbtn:focus-visible, .cattab:focus-visible, .exchip:focus-visible, .sw:focus-visible, .ibtn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sw { border-radius: 12px; }
+
+/* ------------------------------------------------------------------- list */
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.item .ileft { min-width: 0; }
+.item .iname {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  min-width: 0;
+}
+.item .iname .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.rare { color: var(--coral); border-color: color-mix(in srgb, var(--coral) 45%, transparent); }
+.badge.sometimes { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 42%, transparent); }
+.badge.dup { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 42%, transparent); }
+.item .imeta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--muted2);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item .iright { display: flex; align-items: center; gap: 2px; }
+.item .iamt {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+  margin-right: 2px;
+}
+.ibtn {
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ibtn:active { background: var(--line); }
+
+.empty { text-align: center; padding: 10px 6px 4px; }
+.empty svg { width: 120px; height: 80px; display: block; margin: 0 auto 6px; }
+.empty h3 { margin: 0 0 3px; font-size: 13.5px; }
+.empty p { margin: 0; font-size: 11.5px; color: var(--muted2); }
+
+/* -------------------------------------------------------------- action board */
+.actsum { padding: 14px; }
+.actnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.actnums > div {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 9px 11px;
+  min-width: 0;
+}
+.actnums span { display: block; font-size: 10.5px; color: var(--muted2); font-weight: 700; }
+.actnums b {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(15px, 4.6vw, 19px);
+  display: block;
+  overflow-wrap: anywhere;
+}
+.actcard { padding: 13px; }
+.acthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.actname { min-width: 0; }
+.actname h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.acttags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.actamt {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+  flex: 0 0 auto;
+}
+.actamt small { display: block; font-size: 10px; color: var(--muted2); font-weight: 500; }
+.chkhead {
+  margin: 11px 0 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: var(--muted2);
+  text-transform: uppercase;
+}
+.actnote { margin: 10px 2px 0; font-size: 10.5px; color: var(--muted2); }
+.actchk { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.actchk li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: var(--r-sm);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+}
+.actchk .ck { font-size: 12px; line-height: 1.5; }
+.actchk b { display: block; font-size: 12px; font-weight: 800; }
+.actchk p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.actpath {
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--line2);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.actpath .plab { display: block; font-weight: 800; color: var(--ink); margin-bottom: 4px; font-size: 11.5px; }
+.actlinks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.actlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--panel2);
+  touch-action: manipulation;
+}
+.actacts { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+.actacts .btn { min-height: var(--tap); font-size: 12.5px; padding: 0 12px; flex: 1 1 auto; }
+.actacts .btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.actfoot { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted2); }
+.guidelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.guidelist li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------------- simulator */
+.simtools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
+.simmeta { font-size: 11px; color: var(--muted2); }
+.simlist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.simrow { display: flex; align-items: center; gap: 9px; }
+.sw {
+  flex: 0 0 auto;
+  width: 52px;
+  height: var(--tap);
+  border: 0;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+.sw::before {
+  content: '';
+  position: absolute;
+  left: 2px; top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  transition: background .18s ease, border-color .18s ease;
+}
+.sw::after {
+  content: '';
+  position: absolute;
+  left: 6px; top: 50%;
+  margin-top: -10px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--muted2);
+  opacity: .75;
+  transition: transform .18s ease, background .18s ease, opacity .18s ease;
+}
+.sw[aria-checked="true"]::before { background: color-mix(in srgb, var(--cyan) 30%, var(--panel2)); border-color: var(--cyan); }
+.sw[aria-checked="true"]::after { transform: translateX(20px); background: var(--cyan); opacity: 1; }
+.simlabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.simlabel .sn { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.simlabel .sa {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--muted2);
+  white-space: nowrap;
+}
+.simres { overflow: hidden; }
+.simtop { display: flex; flex-direction: column; gap: 0; }
+.simlab { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.bignum {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(28px, 9vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+html[data-theme="light"] .bignum { color: #0A7F72; }
+.sim3y { font-size: 11.5px; color: var(--muted); }
+.barbox { display: grid; gap: 8px; margin: 12px 0 8px; }
+.brow2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.brow2 .blab { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+.brow2 .blab b { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ink); white-space: nowrap; }
+.brow2 .btrack { height: 12px; border-radius: 6px; background: var(--panel2); overflow: hidden; border: 1px solid var(--line); }
+.brow2 .btrack i { display: block; height: 100%; border-radius: 6px; transition: width .4s ease; }
+.eqline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.eqline b { color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ----------------------------------------------------------------- backup */
+.brow { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.brow .btn, .filelabel { flex: 1 1 140px; min-height: var(--tap); font-size: 12.5px; }
+.filelabel { cursor: pointer; }
+
+/* -------------------------------------------------------------------- ai */
+.airow { margin: 0 0 12px; }
+.promptlink { display: flex; }
+.promptlink[hidden] { display: none !important; }
+
+/* ----------------------------------------------------------------- footer */
+.foot { padding: 6px 6px 10px; text-align: center; }
+.foot p { margin: 0; font-size: 10.5px; color: var(--muted2); line-height: 1.5; }
+
+/* -------------------------------------------------------------- undo/toast */
+.undobar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 24px);
+  max-width: 420px;
+  padding: 8px 8px 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+  overflow: hidden;
+}
+.undobar .utext { flex: 1 1 auto; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ubtn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--cyan);
+  color: #04211D;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ucount { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; opacity: .85; }
+.uprogress {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--cyan);
+  transform-origin: left center;
+  animation: ushrink 6s linear forwards;
+}
+@keyframes ushrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 70;
+  max-width: calc(100% - 28px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  text-align: center;
+  animation: toastin .18s ease;
+}
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ------------------------------------------------------------------ modal */
+.modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+.modalback { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 86vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  animation: sheetin .22s ease;
+}
+@keyframes sheetin { from { transform: translateY(14px); opacity: .6; } to { transform: none; opacity: 1; } }
+.sheethead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sheetbody { display: grid; gap: 8px; }
+.sheetbody .btn.wide { margin-top: 4px; }
+.confirmtext { font-size: 13px; line-height: 1.55; margin: 0 0 6px; }
+
+/* ------------------------------------------------------------------ a11y */
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <rect x="4" y="30" width="40" height="9" rx="4.5" fill="currentColor" opacity=".22"/>
+          <circle cx="24" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>
+          <path d="M24 22 L33 13" stroke="#23D5C0" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="24" cy="22" r="2.6" fill="currentColor"/>
+          <path d="M37 34c0 3-2.2 5-4.6 5S28 37 28 34c0-2.6 3-7 4.4-9.6C33.8 27 37 31.4 37 34z" fill="#58C4DD"/>
+        </svg>
+      </div>
+      <div class="brandtx">
+        <h1 class="appname" data-i18n="appName">구독 누수 탐지기</h1>
+        <p class="tagline" data-i18n="tagline">새는 구독·고정비 진단 · 해지 액션 · 절약 시뮬레이터</p>
+      </div>
+    </div>
+    <div class="topacts">
+      <button type="button" class="btn langbtn" id="langBtn" aria-label="언어" data-i18n-aria="langLabel"><span id="langCur">KO</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="다크 모드로 보기">☀️</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="기능 탭" data-i18n-aria="tabsLabel">
+    <button type="button" class="tab on" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home"><span class="tico" aria-hidden="true">🔍</span><span class="tlab" data-i18n="tabHome">누수 진단</span></button>
+    <button type="button" class="tab" id="tab-act" role="tab" aria-selected="false" aria-controls="panel-act" data-tab="act"><span class="tico" aria-hidden="true">✂️</span><span class="tlab" data-i18n="tabAct">해지 액션</span></button>
+    <button type="button" class="tab" id="tab-sim" role="tab" aria-selected="false" aria-controls="panel-sim" data-tab="sim"><span class="tico" aria-hidden="true">📊</span><span class="tlab" data-i18n="tabSim">절약 시뮬</span></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= 1. 누수 진단 ================= -->
+    <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+
+      <div class="card hero">
+        <div class="hero-top">
+          <div class="gauge" id="gaugeBox">
+            <svg viewBox="0 0 220 128" aria-hidden="true" class="gaugesvg">
+              <path d="M22 110 A88 88 0 0 1 198 110" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+              <path id="gaugeArc" d="M22 110 A88 88 0 0 1 198 110" fill="none" stroke="var(--cyan)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+              <g id="gaugeNeedle" transform="rotate(-90 110 110)">
+                <line x1="110" y1="110" x2="110" y2="44" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <circle cx="110" cy="110" r="7.5" fill="var(--ink)"/>
+              <circle cx="110" cy="110" r="3" fill="var(--panel)"/>
+            </svg>
+          </div>
+          <div class="leakcol">
+            <span class="hlab" data-i18n="heroScore">누수 지수</span>
+            <div class="greadout lv-none" id="gaugeReadout"><b id="gaugeNum">0</b><span class="gmax">/ 100</span></div>
+            <span class="leakbadge" id="leakBadge">—</span>
+            <span class="gaugelvl" id="leakLevel"></span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat main">
+            <div class="stathead"><span class="hlab" data-i18n="heroMonth">한 달 고정비</span><span class="itemsn" id="heroItems"></span></div>
+            <b class="big" id="monthTotal">0</b>
+          </div>
+          <div class="stat">
+            <span class="hlab" data-i18n="heroYear">1년이면</span>
+            <b id="yearTotal">0</b>
+          </div>
+          <div class="stat">
+            <span class="hlab" data-i18n="heroDay">하루</span>
+            <b id="dayTotal">0</b>
+          </div>
+        </div>
+
+        <p class="note" data-i18n="heroNote">금액은 2026년 12월 확인한 대표 요금이에요. 내 결제액으로 바꾸면 더 정확해져요.</p>
+      </div>
+
+      <div class="warnbox">
+        <div class="warnhead">
+          <h2 class="h2"><span aria-hidden="true">⚠️</span><span data-i18n="alertTitle">새는 돈 경고등</span></h2>
+          <div class="warnacts">
+            <button type="button" class="minibtn" id="goAct" data-i18n="alertGoAct">해지 액션 보기</button>
+            <button type="button" class="minibtn" id="goSim" data-i18n="alertGoSim">절약 시뮬레이터</button>
+          </div>
+        </div>
+        <div id="alertList" class="alerts"></div>
+      </div>
+
+      <div class="card eqcard">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🧾</span><span data-i18n="eqTitle">1년이면 이만큼</span></h2></div>
+        <div class="eqrow" id="eqRow"></div>
+        <p class="note" data-i18n="eqNote">체감 환산은 치킨 23,000원 · 커피 4,500원 · 영화 15,000원 기준이에요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2 class="h2"><span aria-hidden="true">🍩</span><span data-i18n="donutTitle">분야별 월 지출</span></h2>
+          <span class="pill" id="catCount">0</span>
+        </div>
+        <div class="donutwrap">
+          <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="분야별 지출 도넛" data-i18n-aria="donutAria"></svg>
+          <div class="donutcenter"><b id="donutTotal">0</b><span data-i18n="heroMonth">한 달 고정비</span></div>
+        </div>
+        <ul class="catbars" id="catBars"></ul>
+        <p class="note" id="donutEmpty" data-i18n="donutEmpty">항목을 담으면 분야별로 나눠 보여드려요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">➕</span><span data-i18n="addTitle">고정비 담기</span></h2></div>
+
+        <div class="exrow">
+          <span class="exlabel" data-i18n="presetLabel">예시로 1탭 체험</span>
+          <div class="exchips">
+            <button type="button" class="exchip" id="presetOffice"><span aria-hidden="true">💼</span><span data-i18n="presetOffice">직장인·자취생 묶음</span></button>
+            <button type="button" class="exchip" id="presetStudent"><span aria-hidden="true">🎓</span><span data-i18n="presetStudent">학생·취준생 묶음</span></button>
+          </div>
+        </div>
+
+        <div class="cattabs" id="catFilter" role="group"></div>
+        <div class="catgrid" id="catalog"></div>
+        <p class="note" data-i18n="catalogHint">탭하면 바로 담겨요. 금액은 나중에 내 결제액으로 고칠 수 있어요.</p>
+
+        <button type="button" class="btn ghost wide" id="customToggle" aria-expanded="false"><span aria-hidden="true">✏️</span><span data-i18n="customToggle">직접 입력</span></button>
+
+        <form class="cform" id="customForm" hidden novalidate>
+          <div class="frow">
+            <label class="flab" for="fName" data-i18n="fName">이름</label>
+            <input class="fin" id="fName" type="text" maxlength="28" placeholder="예: 헬스장" data-i18n-ph="fNamePh" autocomplete="off">
+          </div>
+          <div class="frow2">
+            <div class="frow">
+              <label class="flab" for="fAmount" data-i18n="fAmount">금액(원)</label>
+              <input class="fin" id="fAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="0" autocomplete="off">
+            </div>
+            <div class="frow">
+              <label class="flab" for="fCycle" data-i18n="fCycle">결제 주기</label>
+              <select class="fin" id="fCycle">
+                <option value="m" data-i18n="cycleM">매달</option>
+                <option value="y" data-i18n="cycleY">1년에 한 번</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow2">
+            <div class="frow">
+              <label class="flab" for="fDay" data-i18n="fDay">결제일</label>
+              <input class="fin" id="fDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="1~31" data-i18n-ph="dayPh">
+            </div>
+            <div class="frow">
+              <label class="flab" for="fUsage" data-i18n="fUsage">실사용 빈도</label>
+              <select class="fin" id="fUsage">
+                <option value="often" data-i18n="usageOften">자주 씀</option>
+                <option value="sometimes" data-i18n="usageSometimes">가끔 씀</option>
+                <option value="rare" data-i18n="usageRare">거의 안 씀</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <label class="flab" for="fCat" data-i18n="fCat">분야</label>
+            <select class="fin" id="fCat"></select>
+          </div>
+          <button type="submit" class="btn primary wide" id="addBtn"><span aria-hidden="true">＋</span><span data-i18n="addBtn">담기</span></button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="cardhead">
+          <h2 class="h2"><span aria-hidden="true">📋</span><span data-i18n="listTitle">내 고정비</span></h2>
+          <span class="pill" id="listCount">0</span>
+        </div>
+        <ul class="items" id="itemList"></ul>
+        <div class="empty" id="listEmpty">
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <rect x="14" y="18" width="92" height="46" rx="10" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/>
+            <rect x="26" y="32" width="40" height="6" rx="3" fill="var(--line)"/>
+            <rect x="26" y="46" width="26" height="6" rx="3" fill="var(--cyan)" opacity=".6"/>
+            <circle cx="88" cy="46" r="13" fill="var(--cyan)" opacity=".18"/>
+            <text x="88" y="51" text-anchor="middle" font-size="14">💧</text>
+          </svg>
+          <h3 data-i18n="listEmptyT">아직 담은 고정비가 없어요</h3>
+          <p data-i18n="listEmptyD">위의 예시 묶음을 누르거나 서비스를 탭해 시작해 보세요.</p>
+        </div>
+        <button type="button" class="btn ghost danger wide" id="clearAll" hidden><span aria-hidden="true">🗑</span><span data-i18n="clearAll">전체 비우기</span></button>
+      </div>
+    </section>
+
+    <!-- ================= 2. 해지·절약 액션 ================= -->
+    <section class="panel" id="panel-act" role="tabpanel" aria-labelledby="tab-act" hidden>
+      <div class="card actsum">
+        <div class="actnums">
+          <div><span data-i18n="actMonthShort">월</span><b id="actMonth">0</b></div>
+          <div><span data-i18n="actYearShort">연</span><b id="actYear">0</b></div>
+        </div>
+        <p class="note" data-i18n="actSumSub">낭비 위험이 큰 순서예요</p>
+      </div>
+      <div id="actionList"></div>
+      <div class="empty card" id="actEmpty" hidden>
+        <h3 data-i18n="actNoneT">해지할 항목이 아직 없어요</h3>
+        <p data-i18n="actNoneD">진단 탭에서 고정비를 담으면 여기서 하나씩 정리할 수 있어요.</p>
+      </div>
+
+      <div class="card guide">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">🧭</span><span data-i18n="actGuideT">결제처별 해지 경로</span></h2></div>
+        <ul class="guidelist">
+          <li><span aria-hidden="true">🍎</span><span data-i18n="actGuideApple">아이폰·아이패드: 설정 → 내 이름(Apple ID) → 구독 → 해당 구독 → 구독 취소</span></li>
+          <li><span aria-hidden="true">▶️</span><span data-i18n="actGuideGoogle">안드로이드: Play 스토어 → 프로필 → 결제 및 정기 결제 → 정기 결제 → 해당 구독 → 해지</span></li>
+          <li><span aria-hidden="true">🌐</span><span data-i18n="actGuideWeb">웹 결제: 서비스 공식 홈페이지 → 로그인 → 계정·멤버십 관리 → 해지</span></li>
+          <li><span aria-hidden="true">📶</span><span data-i18n="actGuideTelecom">통신·인터넷: 통신사 앱 → 가입 정보 → 부가서비스·약정 확인 → 해지</span></li>
+        </ul>
+        <p class="note" data-i18n="actGuideNote">해지 메뉴 이름은 서비스마다 달라요. 못 찾으면 고객센터 채팅에 "구독 해지"라고 입력하는 게 가장 빨라요.</p>
+      </div>
+    </section>
+
+    <!-- ================= 3. 절약 시뮬레이터 ================= -->
+    <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">✂️</span><span data-i18n="simTitle">이거 끊으면 얼마나 모일까?</span></h2></div>
+        <p class="note" data-i18n="simHint">끊을 항목을 골라 보세요. 거의 안 쓰는 항목을 기본으로 골라 뒀어요.</p>
+        <div class="simtools">
+          <button type="button" class="minibtn" id="simAll" data-i18n="simAll">전체 선택</button>
+          <button type="button" class="minibtn" id="simNoneBtn" data-i18n="simNoneBtn">선택 해제</button>
+          <span class="simmeta" id="simSelMeta"></span>
+        </div>
+        <ul class="simlist" id="simList"></ul>
+        <p class="note" id="simEmpty" hidden data-i18n="simEmpty">담은 항목이 없어 시뮬레이션할 수 없어요.</p>
+      </div>
+
+      <div class="card simres" id="simRes">
+        <div class="simtop">
+          <span class="simlab" data-i18n="simYearSave">1년 절약</span>
+          <b class="bignum" id="simYear">0</b>
+          <span class="sim3y" id="sim3y"></span>
+        </div>
+        <div class="barbox" id="simBars" role="img" aria-label="절약 전후 비교 막대" data-i18n-aria="simBarAria"></div>
+        <div class="eqline" id="simEq"></div>
+        <p class="note" id="simNoneNote" hidden data-i18n="simNone">끊을 항목을 하나 이상 골라 주세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><h2 class="h2"><span aria-hidden="true">💾</span><span data-i18n="backupTitle">백업·복원</span></h2></div>
+        <p class="note" data-i18n="backupHint">로그인 없이 JSON 파일로 저장해요. 새 기기에서 복원하면 그대로 돌아와요.</p>
+        <div class="brow">
+          <button type="button" class="btn ghost" id="expBtn"><span aria-hidden="true">⬇️</span><span data-i18n="backupExport">JSON 내려받기</span></button>
+          <label class="btn ghost filelabel" for="impFile"><span aria-hidden="true">⬆️</span><span data-i18n="backupImport">JSON 복원</span></label>
+          <input type="file" id="impFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="airow" id="aiSlot"><button type="button" class="btn aibtn" id="aiCopy"><span aria-hidden="true">🤖</span><span data-i18n="aiBtn">AI 절약 진단 맡기기</span></button></div>
+
+      <p class="note" data-i18n="disclaimer">참고용 계산이에요. 요금·해지 조건은 결제 화면과 서비스 공식 안내에서 확인하세요.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="footer">로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 요금은 2026년 12월 확인 기준</p>
+  </footer>
+</div>
+
+<div id="undoBar" class="undobar" hidden role="status" aria-live="polite">
+  <span class="utext" id="undoText">지웠어요</span>
+  <button type="button" class="ubtn" id="undoBtn"><span data-i18n="undo">되돌리기</span><span class="ucount" id="undoSec">6</span></button>
+  <i class="uprogress" id="undoProg"></i>
+</div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalback" id="modalBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheethead">
+      <h2 id="modalTitle" class="h2"></h2>
+      <button type="button" class="iconbtn" id="modalClose" aria-label="닫기" data-i18n-aria="close">✕</button>
+    </div>
+    <div id="modalBody" class="sheetbody"></div>
+  </div>
+</div>
+
+<script>window.__SLD_MINI=false;</script>
+<script>/* 구독 누수 탐지기 — 4개국어 문자열 · 요금 카탈로그 · 해지 체크 · 예시 묶음
+   요금은 2026년 12월 공개 자료에서 확인한 대표 요금(개인·월 결제 기준)이며, 모두 사용자가 고칠 수 있는 기본값이다. */
+(function (root) {
+  'use strict';
+
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
+  var LANG_SHORT = { ko: 'KO', en: 'EN', ja: 'JA', zh: 'ZH' };
+  var LOCALE = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' };
+
+  /* ---------------------------------------------------------------- 분야 */
+  var CATS = [
+    { id: 'ott', color: '#FF6B6B', ko: 'OTT·영상', en: 'Video', ja: '動画', zh: '视频' },
+    { id: 'music', color: '#6C8CFF', ko: '음악', en: 'Music', ja: '音楽', zh: '音乐' },
+    { id: 'ai', color: '#FFC53D', ko: 'AI', en: 'AI', ja: 'AI', zh: 'AI' },
+    { id: 'cloud', color: '#58C4DD', ko: '클라우드', en: 'Cloud', ja: 'クラウド', zh: '云存储' },
+    { id: 'shop', color: '#7BE0A6', ko: '쇼핑 멤버십', en: 'Shopping', ja: 'ショッピング', zh: '购物会员' },
+    { id: 'food', color: '#FF9F5A', ko: '배달·외식', en: 'Delivery', ja: 'デリバリー', zh: '外卖' },
+    { id: 'health', color: '#C58CFF', ko: '헬스·건강', en: 'Fitness', ja: 'フィットネス', zh: '健身' },
+    { id: 'comms', color: '#4FD1C5', ko: '통신·인터넷', en: 'Phone & Net', ja: '通信', zh: '通信' },
+    { id: 'study', color: '#F48FB1', ko: '공부·앱', en: 'Learning', ja: '学習', zh: '学习' },
+    { id: 'etc', color: '#9AA7B8', ko: '기타', en: 'Other', ja: 'その他', zh: '其他' }
+  ];
+  /* 중복 구독을 경고하는 분야 */
+  var DUP_CATS = ['ott', 'music', 'ai', 'cloud', 'shop'];
+
+  /* ------------------------------------------------------- 해지 전 체크 12종 */
+  var CHECKS = {
+    store: {
+      ko: { t: '앱스토어·구글플레이 결제인가요?', d: '앱에서 산 구독은 폰의 구독 관리에서 꺼야 다음 결제가 막혀요. 서비스 앱에서 로그아웃해도 결제는 계속돼요.' },
+      en: { t: 'Bought inside the App Store or Google Play?', d: 'Cancel it in your phone\'s subscription settings, or the next payment still goes through even if you log out of the app.' },
+      ja: { t: 'App Store・Google Play 決済ですか？', d: 'アプリ内で契約した定期購読は、スマホの「サブスクリプション」から解約しないと次回の請求が止まりません。' },
+      zh: { t: '是在 App Store 或 Google Play 里购买的吗？', d: '在应用内购买的订阅要在手机的订阅管理里取消，只在应用里退出登录并不会停止扣款。' }
+    },
+    family: {
+      ko: { t: '가족·지인과 함께 쓰고 있나요?', d: '대표 계정을 끊으면 같이 쓰던 사람도 끊겨요. 먼저 알리고, 남는 사람이 대표 계정을 맡을지 정하세요.' },
+      en: { t: 'Is anyone sharing this account?', d: 'Cancelling the main account cuts off everyone sharing it. Tell them first and decide who keeps the account.' },
+      ja: { t: '家族・友人と共有していますか？', d: '代表アカウントを解約すると一緒に使う人も使えなくなります。先に伝えて、誰が代表になるか決めておきましょう。' },
+      zh: { t: '有和家人或朋友一起用吗？', d: '取消主账号会让一起使用的人也无法继续。先告知对方，并商量由谁保留账号。' }
+    },
+    annual: {
+      ko: { t: '연간권·남은 기간이 있나요?', d: '1년치를 미리 낸 경우 중간에 해지해도 환불이 안 되거나 일부만 돌려받아요. 남은 기간과 환불 규정을 먼저 확인하세요.' },
+      en: { t: 'Paid yearly with months left?', d: 'A yearly plan usually gives no refund or only a partial one if you cancel early. Check the remaining period and refund rule first.' },
+      ja: { t: '年払い・残りの期間はありますか？', d: '年払いは途中解約しても返金されない、または一部のみのことがあります。残り期間と返金規定を先に確認してください。' },
+      zh: { t: '是按年付费、还有剩余期限吗？', d: '年付套餐中途取消通常不退款或只退一部分，请先确认剩余期限和退款规则。' }
+    },
+    penalty: {
+      ko: { t: '약정·위약금이 있나요?', d: '통신·인터넷·헬스장은 약정 기간이 남으면 위약금이 붙어요. 남은 기간과 위약금을 먼저 계산해 보세요.' },
+      en: { t: 'Is there a contract or early-exit fee?', d: 'Phone, internet and gym plans charge a penalty if you leave before the contract ends. Compare the fee with what you would save.' },
+      ja: { t: '契約期間・違約金はありますか？', d: '通信・インターネット・ジムは契約期間が残っていると違約金がかかります。残り期間と金額を先に確認しましょう。' },
+      zh: { t: '有合约期或违约金吗？', d: '通信、宽带、健身房若合约未到期通常要付违约金。先确认剩余期限和金额，再和节省的钱比较。' }
+    },
+    points: {
+      ko: { t: '쌓인 포인트·쿠폰이 사라지나요?', d: '멤버십 등급·적립금·쿠폰은 해지하면 함께 없어져요. 쓸 수 있는 건 먼저 쓰고 해지하세요.' },
+      en: { t: 'Losing points or coupons?', d: 'Membership tiers, cashback and coupons usually disappear with the membership. Use what you can before you cancel.' },
+      ja: { t: '貯まったポイント・クーポンは消えますか？', d: '会員ランク・ポイント・クーポンは解約と同時に失効します。使えるものは先に使い切りましょう。' },
+      zh: { t: '会失去积分或优惠券吗？', d: '会员等级、返利和优惠券通常随会员一起消失，能用的先用在取消前。' }
+    },
+    bundle: {
+      ko: { t: '번들·통신 결합으로 싸게 쓰고 있나요?', d: '묶인 상품 중 하나만 끊으면 나머지도 정가로 바뀔 수 있어요. 결합 할인 구조를 먼저 확인하세요.' },
+      en: { t: 'Riding on a bundle or carrier discount?', d: 'Removing one item can push the rest back to full price. Check how the bundle discount is built before you cancel.' },
+      ja: { t: 'セット割・通信セットで安く使っていますか？', d: 'セットの一部だけ解約すると、残りが定価になることがあります。割引の仕組みを先に確認しましょう。' },
+      zh: { t: '正在享受套餐或通信捆绑优惠吗？', d: '只取消其中一项，剩下的可能会恢复原价。先弄清捆绑折扣是怎么算的。' }
+    },
+    profile: {
+      ko: { t: '저장한 자료를 백업했나요?', d: '클라우드·메모·재생목록은 해지하면 접근이 막히거나 일정 기간 뒤 지워져요. 필요한 파일은 먼저 내려받으세요.' },
+      en: { t: 'Backed up your files first?', d: 'Cloud drives, notes and playlists can become unreadable or be deleted after cancelling. Download what you need first.' },
+      ja: { t: '保存したデータはバックアップしましたか？', d: 'クラウド・メモ・プレイリストは解約後に見られなくなったり、一定期間で削除されることがあります。先に保存しましょう。' },
+      zh: { t: '先备份好资料了吗？', d: '云盘、笔记和歌单在取消后可能无法访问或被删除。需要的内容请先下载。' }
+    },
+    trial: {
+      ko: { t: '무료 체험 중인가요?', d: '체험 종료 전에 해지해야 결제가 안 돼요. 보통 종료 24시간 전까지 해지하는 게 안전해요.' },
+      en: { t: 'Still on a free trial?', d: 'Cancel before the trial ends or the first payment goes through. The day before is the safe margin.' },
+      ja: { t: '無料トライアル中ですか？', d: 'トライアル終了前に解約しないと課金されます。前日までに解約するのが安全です。' },
+      zh: { t: '还在免费试用期吗？', d: '要在试用结束前取消，否则会开始扣款。提前一天操作比较稳妥。' }
+    },
+    alternative: {
+      ko: { t: '더 싼 요금제가 있나요?', d: '광고형 요금제, 연간 결제, 가족 요금제, 제휴 멤버십이 더 쌀 수 있어요. 끊기 전에 한 번만 비교해 보세요.' },
+      en: { t: 'Is a cheaper plan enough?', d: 'An ad-supported tier, yearly plan, family plan or partner membership may cost less than cancelling and re-buying.' },
+      ja: { t: 'もっと安いプランはありませんか？', d: '広告付きプラン・年払い・ファミリープラン・提携会員のほうが安いことがあります。解約前に一度比べてみましょう。' },
+      zh: { t: '有没有更便宜的方案？', d: '广告版、年付、家庭方案或合作会员可能更便宜。取消前先比一次。' }
+    },
+    billing: {
+      ko: { t: '다음 결제일을 확인했나요?', d: '결제일 하루 전까지 해지해야 이번 달 요금이 안 나가요. 서비스마다 기준 시간이 달라요.' },
+      en: { t: 'Checked the next billing date?', d: 'Cancel at least a day before it, or this month\'s charge still goes out. The cut-off time differs by service.' },
+      ja: { t: '次回の請求日を確認しましたか？', d: '請求日の前日までに解約しないと今月分が請求されます。締め切り時刻はサービスごとに違います。' },
+      zh: { t: '确认下次扣款日了吗？', d: '至少要在扣款前一天取消，否则本月费用照扣。各服务的截止时间不同。' }
+    },
+    refund: {
+      ko: { t: '이미 결제된 금액은 돌려받기 어려워요', d: '해지해도 이미 나간 돈은 대개 환불되지 않아요. 남은 기간은 그대로 쓸 수 있으니 끝까지 쓰고 끊는 편이 낫습니다.' },
+      en: { t: 'Past charges are rarely refunded', d: 'Cancelling stops the next payment, not the last one. You usually keep access until the period ends — so use it up.' },
+      ja: { t: '支払済みの料金は基本返金されません', d: '解約は次回以降の請求を止めるだけです。残り期間は使えるので、使い切ってから止めるのが得です。' },
+      zh: { t: '已扣的费用通常不会退', d: '取消只是停止下一次扣款。剩余期限内通常还能使用，用完再停更划算。' }
+    },
+    price: {
+      ko: { t: '요금이 올라서 계속 내고 있진 않나요?', d: '가격 인상 뒤에도 그대로 결제되는 경우가 많아요. 지금 내는 금액이 지금 요금제 정가와 맞는지 확인하세요.' },
+      en: { t: 'Paying a price that went up?', d: 'Many subscriptions raise prices quietly. Check that what you pay matches the current plan price.' },
+      ja: { t: '値上がり後の料金を払い続けていませんか？', d: '気づかないうちに値上げされることがあります。今の支払額が現在の料金と合っているか確認しましょう。' },
+      zh: { t: '是不是在付涨价后的费用？', d: '订阅常会悄悄涨价。确认你付的金额是否与现在的套餐价格一致。' }
+    }
+  };
+
+  /* ------------------------------------------------------------- 카탈로그 */
+  /* kind: 해지 체크 묶음 / price: 2026-12 대표 월 요금(원, 부가세 포함 기준) */
+  var CATALOG = [
+    { id: 'netflix', ko: '넷플릭스', lat: 'Netflix', price: 13500, cat: 'ott', kind: ['store', 'family', 'billing', 'alternative'], url: 'https://www.netflix.com/' },
+    { id: 'youtube', ko: '유튜브 프리미엄', lat: 'YouTube Premium', price: 14900, cat: 'ott', kind: ['store', 'family', 'billing', 'alternative'], url: 'https://www.youtube.com/premium' },
+    { id: 'tving', ko: '티빙', lat: 'TVING', price: 13500, cat: 'ott', kind: ['store', 'bundle', 'billing', 'family'], url: 'https://www.tving.com/' },
+    { id: 'wavve', ko: '웨이브', lat: 'Wavve', price: 10900, cat: 'ott', kind: ['store', 'bundle', 'annual', 'billing'], url: 'https://www.wavve.com/' },
+    { id: 'disney', ko: '디즈니+', lat: 'Disney+', price: 11500, cat: 'ott', kind: ['store', 'bundle', 'billing', 'alternative'], url: 'https://www.disneyplus.com/' },
+    { id: 'watcha', ko: '왓챠', lat: 'Watcha', price: 7900, cat: 'ott', kind: ['store', 'billing', 'alternative'], url: 'https://watcha.com/' },
+    { id: 'appletv', ko: '애플 TV+', lat: 'Apple TV+', price: 6500, cat: 'ott', kind: ['store', 'family', 'trial', 'billing'], url: 'https://tv.apple.com/' },
+    { id: 'laftel', ko: '라프텔', lat: 'Laftel', price: 9900, cat: 'ott', kind: ['store', 'billing', 'alternative'], url: 'https://laftel.net/' },
+    { id: 'spotify', ko: '스포티파이', lat: 'Spotify', price: 11990, cat: 'music', kind: ['store', 'family', 'trial', 'billing'], url: 'https://www.spotify.com/' },
+    { id: 'melon', ko: '멜론', lat: 'Melon', price: 10900, cat: 'music', kind: ['store', 'bundle', 'billing', 'alternative'], url: 'https://www.melon.com/' },
+    { id: 'applemusic', ko: '애플 뮤직', lat: 'Apple Music', price: 8900, cat: 'music', kind: ['store', 'family', 'billing', 'trial'], url: 'https://music.apple.com/' },
+    { id: 'genie', ko: '지니뮤직', lat: 'Genie Music', price: 8400, cat: 'music', kind: ['store', 'bundle', 'billing'], url: 'https://www.genie.co.kr/' },
+    { id: 'chatgpt', ko: '챗GPT 플러스', lat: 'ChatGPT Plus', price: 29000, cat: 'ai', kind: ['store', 'billing', 'alternative', 'price'], url: 'https://chatgpt.com/' },
+    { id: 'claude', ko: '클로드 프로', lat: 'Claude Pro', price: 29000, cat: 'ai', kind: ['store', 'annual', 'billing', 'alternative'], url: 'https://claude.ai/' },
+    { id: 'gemini', ko: '제미나이', lat: 'Gemini', price: 29000, cat: 'ai', kind: ['store', 'annual', 'billing', 'alternative'], url: 'https://gemini.google.com/' },
+    { id: 'perplexity', ko: '퍼플렉시티 프로', lat: 'Perplexity Pro', price: 29000, cat: 'ai', kind: ['store', 'annual', 'billing', 'alternative'], url: 'https://www.perplexity.ai/' },
+    { id: 'icloud', ko: '아이클라우드+', lat: 'iCloud+', price: 3300, cat: 'cloud', kind: ['store', 'profile', 'billing'], url: 'https://www.icloud.com/' },
+    { id: 'googleone', ko: '구글 원', lat: 'Google One', price: 2400, cat: 'cloud', kind: ['store', 'profile', 'annual', 'billing'], url: 'https://one.google.com/' },
+    { id: 'dropbox', ko: '드롭박스 플러스', lat: 'Dropbox Plus', price: 16000, cat: 'cloud', kind: ['store', 'annual', 'profile', 'billing'], url: 'https://www.dropbox.com/' },
+    { id: 'm365', ko: '마이크로소프트 365', lat: 'Microsoft 365', price: 8900, cat: 'cloud', kind: ['store', 'annual', 'profile', 'billing'], url: 'https://www.microsoft365.com/' },
+    { id: 'coupang', ko: '쿠팡 와우', lat: 'Coupang WOW', price: 7890, cat: 'shop', kind: ['points', 'bundle', 'billing', 'alternative'], url: 'https://www.coupang.com/' },
+    { id: 'naverplus', ko: '네이버플러스', lat: 'NAVER Plus', price: 4900, cat: 'shop', kind: ['points', 'bundle', 'billing', 'alternative'], url: 'https://www.naver.com/' },
+    { id: 'baemin', ko: '배민클럽', lat: 'Baemin Club', price: 3990, cat: 'food', kind: ['points', 'bundle', 'trial', 'billing'], url: 'https://www.baemin.com/' },
+    { id: 'kurly', ko: '컬리 멤버스', lat: 'Kurly Members', price: 3900, cat: 'food', kind: ['points', 'trial', 'billing', 'alternative'], url: 'https://www.kurly.com/' },
+    { id: 'gym', ko: '헬스장 회원권', lat: 'Gym membership', price: 50000, cat: 'health', kind: ['penalty', 'billing', 'alternative', 'price'], url: '' },
+    { id: 'phone', ko: '휴대폰 요금', lat: 'Phone plan', price: 55000, cat: 'comms', kind: ['penalty', 'bundle', 'billing', 'price'], url: '' },
+    { id: 'internet', ko: '인터넷 요금', lat: 'Home internet', price: 22000, cat: 'comms', kind: ['penalty', 'bundle', 'billing', 'alternative'], url: '' },
+    { id: 'duolingo', ko: '듀오링고 슈퍼', lat: 'Duolingo Super', price: 14900, cat: 'study', kind: ['store', 'annual', 'trial', 'billing'], url: 'https://www.duolingo.com/' },
+    { id: 'notion', ko: '노션 플러스', lat: 'Notion Plus', price: 13000, cat: 'study', kind: ['store', 'annual', 'profile', 'billing'], url: 'https://www.notion.so/' },
+    { id: 'adobe', ko: '어도비 포토샵', lat: 'Adobe Photoshop', price: 30800, cat: 'study', kind: ['store', 'annual', 'penalty', 'billing'], url: 'https://www.adobe.com/' }
+  ];
+
+  /* 앱스토어·플레이스토어 구독 관리 공식 주소 (확인 후 사용) */
+  var STORE_URLS = {
+    apple: 'https://apps.apple.com/account/subscriptions',
+    google: 'https://play.google.com/store/account/subscriptions'
+  };
+
+  /* ---------------------------------------------------------- 예시 묶음 */
+  var PRESETS = {
+    office: {
+      label: 'presetOffice',
+      items: [
+        { sid: 'netflix', usage: 'often', day: 5 },
+        { sid: 'wavve', usage: 'sometimes', day: 5 },
+        { sid: 'spotify', usage: 'sometimes', day: 5 },
+        { sid: 'chatgpt', usage: 'often', day: 20 },
+        { sid: 'coupang', usage: 'often', day: 1 },
+        { sid: 'phone', usage: 'often', day: 15 },
+        { sid: 'gym', usage: 'rare', day: 25 }
+      ]
+    },
+    student: {
+      label: 'presetStudent',
+      items: [
+        { sid: 'youtube', usage: 'often', day: 3 },
+        { sid: 'tving', usage: 'sometimes', day: 25 },
+        { sid: 'disney', usage: 'rare', day: 25 },
+        { sid: 'chatgpt', usage: 'sometimes', day: 25 },
+        { sid: 'baemin', usage: 'rare', day: 25 },
+        { sid: 'phone', usage: 'often', day: 10 },
+        { sid: 'duolingo', usage: 'rare', day: 18 }
+      ]
+    }
+  };
+
+  /* -------------------------------------------------- AI 진단 프롬프트(미니앱) */
+  var PROMPT_STATIC = {
+    ko: '구독 누수 탐지기에 담아 둔 내 고정비를 읽고, 끊을 것·유지할 것·더 싼 대안 순서로 정리해줘.',
+    en: 'Read the fixed costs saved in Subscription Leak Detector and rank what to cancel, what to keep, and cheaper options.',
+    ja: 'サブスク漏れ探知機に保存した固定費を読み、解約する順番・残すもの・より安い代替を整理して。',
+    zh: '读取我在订阅漏水检测器里保存的固定支出，按先取消什么、保留什么、更便宜的替代方案整理。'
+  };
+
+  /* ------------------------------------------------------------- 문자열 */
+  var STR = {};
+
+  STR.ko = {
+    appName: '구독 누수 탐지기',
+    tagline: '새는 구독·고정비 진단 · 해지 액션 · 절약 시뮬레이터',
+    langLabel: '언어',
+    themeToLight: '라이트 모드로 보기',
+    themeToDark: '다크 모드로 보기',
+    tabsLabel: '기능 탭',
+    tabHome: '누수 진단',
+    tabAct: '해지 액션',
+    tabSim: '절약 시뮬',
+
+    heroMonth: '한 달 고정비',
+    heroYear: '1년이면',
+    heroDay: '하루',
+    heroScore: '누수 지수',
+    leakLow: '새는 돈 적음',
+    leakMid: '주의 구간',
+    leakHigh: '많이 새는 중',
+    leakNone: '아직 담은 고정비가 없어요',
+    heroItems: '항목 {n}개',
+    heroNote: '금액은 2026년 12월 확인한 대표 요금이에요. 내 결제액으로 바꾸면 더 정확해져요.',
+    gaugeAria: '누수 지수 {v}점',
+
+    alertTitle: '새는 돈 경고등',
+    alertRareT: '거의 안 쓰는데 계속 나가는 돈',
+    alertRareD: '{n}개 · 월 {money} — {names}',
+    alertDupT: '같은 분야 중복 구독',
+    alertDupD: '{cats} · 월 {money} 아낄 수 있어요',
+    alertAnnualT: '연간 결제로 바꾸면 절약',
+    alertAnnualD: '{n}개 대상 · 연 {money} (통상 2개월치 할인 기준)',
+    alertDayT: '결제일이 몰려 있어요',
+    alertDayD: '{day}일에 {n}건 · {money}',
+    alertNone: '지금은 큰 누수가 안 보여요. 담은 항목이 늘면 다시 확인해 드릴게요.',
+    alertGoAct: '해지 액션 보기',
+    alertGoSim: '절약 시뮬레이터',
+    alertNeedItems: '고정비를 먼저 담아 주세요',
+
+    eqTitle: '1년이면 이만큼',
+    eqChicken: '치킨 {n}마리',
+    eqCoffee: '커피 {n}잔',
+    eqMovie: '영화 {n}편',
+    eqChickenLab: '마리 치킨',
+    eqCoffeeLab: '잔 커피',
+    eqMovieLab: '편 영화',
+    eqNote: '체감 환산은 치킨 23,000원 · 커피 4,500원 · 영화 15,000원 기준이에요.',
+    leakWaste: '월 {money}이 새고 있어요',
+
+    donutTitle: '분야별 월 지출',
+    donutAria: '분야별 지출 도넛',
+    donutEmpty: '항목을 담으면 분야별로 나눠 보여드려요.',
+
+    addTitle: '고정비 담기',
+    presetLabel: '예시로 1탭 체험',
+    presetOffice: '직장인·자취생 묶음',
+    presetStudent: '학생·취준생 묶음',
+    presetDone: '예시 {n}개를 담았어요',
+    presetDup: ' 이미 담긴 {n}개는 건너뛰었어요.',
+    catAll: '전체',
+    catalogHint: '탭하면 바로 담겨요. 금액은 나중에 내 결제액으로 고칠 수 있어요.',
+    customToggle: '직접 입력',
+    customHide: '직접 입력 닫기',
+    fName: '이름',
+    fNamePh: '예: 헬스장',
+    fAmount: '금액(원)',
+    fCycle: '결제 주기',
+    cycleM: '매달',
+    cycleY: '1년에 한 번',
+    fDay: '결제일',
+    dayPh: '1~31',
+    fUsage: '실사용 빈도',
+    usageOften: '자주 씀',
+    usageSometimes: '가끔 씀',
+    usageRare: '거의 안 씀',
+    fCat: '분야',
+    addBtn: '담기',
+    addNeedName: '이름을 넣어 주세요.',
+    addNeedAmount: '금액을 1원 이상으로 넣어 주세요.',
+    added: '{name}을(를) 담았어요.',
+    alreadyIn: '이미 담겨 있어요.',
+
+    listTitle: '내 고정비',
+    listCount: '{n}개',
+    listEmptyT: '아직 담은 고정비가 없어요',
+    listEmptyD: '위의 예시 묶음을 누르거나 서비스를 탭해 시작해 보세요.',
+    rowMonthEq: '월 {money}',
+    rowDay: '{day}일 결제',
+    edit: '수정',
+    del: '삭제',
+    deleted: '{name}을(를) 지웠어요',
+    undo: '되돌리기',
+    clearAll: '전체 비우기',
+    clearAllAsk: '담은 항목을 모두 지울까요? 되돌리기는 6초 동안만 돼요.',
+    clearAllYes: '모두 지우기',
+    clearAllNo: '취소',
+    cleared: '모두 지웠어요',
+
+    sheetEdit: '고정비 수정',
+    save: '저장',
+    close: '닫기',
+    saved: '저장했어요.',
+
+    actSumSub: '낭비 위험이 큰 순서예요',
+    actMonth: '월 {money}',
+    actYear: '연 {money}',
+    actMonthShort: '월',
+    actYearShort: '연',
+    actNoneT: '해지할 항목이 아직 없어요',
+    actNoneD: '진단 탭에서 고정비를 담으면 여기서 하나씩 정리할 수 있어요.',
+    actBadgeRare: '거의 안 씀',
+    actBadgeDup: '중복',
+    actBadgeAnnual: '연간 전환',
+    actBadgeOften: '자주 씀',
+    actChecks: '해지 전 체크',
+    actPath: '해지 경로',
+    actOpen: '공식 홈페이지',
+    actStoreApple: '아이폰 구독 관리',
+    actPlayGoogle: '플레이스토어 구독 관리',
+    actCutOn: '해지할래요',
+    actCutOff: '해지 취소',
+    actCutDone: '해지 목록에 담았어요. 시뮬레이터에서 1년 절약액을 볼 수 있어요.',
+    actIcs: 'D-3 알림 저장',
+    actIcsDone: '{name} 결제 3일 전 알림 파일을 만들었어요',
+    actSortNote: '순서 = 금액 × 사용 위험도 + 중복·연간 전환 가중치',
+    actPathStore: '앱에서 결제했다면 폰의 구독 관리에서 꺼야 다음 결제가 막혀요.',
+    actPathTelecom: '통신사·시설 앱에서 약정과 위약금을 확인한 뒤 해지하세요.',
+    actPathWeb: '공식 홈페이지 로그인 → 계정·멤버십 관리 → 해지',
+    actGuideT: '결제처별 해지 경로',
+    actGuideApple: '아이폰·아이패드: 설정 → 내 이름(Apple ID) → 구독 → 해당 구독 → 구독 취소',
+    actGuideGoogle: '안드로이드: Play 스토어 → 프로필 → 결제 및 정기 결제 → 정기 결제 → 해당 구독 → 해지',
+    actGuideWeb: '웹 결제: 서비스 공식 홈페이지 → 로그인 → 계정·멤버십 관리 → 해지',
+    actGuideTelecom: '통신·인터넷: 통신사 앱 → 가입 정보 → 부가서비스·약정 확인 → 해지',
+    actGuideNote: '해지 메뉴 이름은 서비스마다 달라요. 못 찾으면 고객센터 채팅에 "구독 해지"라고 입력하는 게 가장 빨라요.',
+    actNoCheck: '이 항목은 직접 확인할 체크가 없어요. 결제 화면에서 해지 조건을 확인하세요.',
+    actDays: '{day}일 결제',
+
+    simTitle: '이거 끊으면 얼마나 모일까?',
+    simHint: '끊을 항목을 골라 보세요. 거의 안 쓰는 항목을 기본으로 골라 뒀어요.',
+    simNone: '끊을 항목을 하나 이상 골라 주세요.',
+    simNow: '지금 한 달',
+    simYearSave: '1년 절약',
+    sim3y: '3년이면',
+    simBarAria: '절약 전후 비교 막대',
+    simKeep: '남는 고정비',
+    simSave: '절약',
+    simEq: '1년에 치킨 {n}마리 값이에요',
+    simAll: '전체 선택',
+    simNoneBtn: '선택 해제',
+    simSel: '{n}개 선택 · 월 {money}',
+    simEmpty: '담은 항목이 없어 시뮬레이션할 수 없어요.',
+
+    backupTitle: '백업·복원',
+    backupHint: '로그인 없이 JSON 파일로 저장해요. 새 기기에서 복원하면 그대로 돌아와요.',
+    backupExport: 'JSON 내려받기',
+    backupImport: 'JSON 복원',
+    backupBad: '이 파일은 이 앱의 백업 파일이 아니에요.',
+    backupOk: '{n}개 항목을 복원했어요.',
+    backupEmpty: '내려받을 항목이 없어요.',
+
+    footer: '로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 요금은 2026년 12월 확인 기준',
+    aiBtn: 'AI 절약 진단 맡기기',
+    aiCopied: '진단 프롬프트를 복사했어요. ChatGPT·Gemini에 붙여넣어 보세요.',
+    aiCopyFail: '복사가 막혔어요. 아래 창의 글을 길게 눌러 복사해 주세요.',
+    aiTitle: 'AI 절약 진단 프롬프트',
+    aiIntro: '아래는 내 구독·고정비 목록이야. 1년에 새는 돈을 줄이는 순서대로 정리해줘.',
+    aiList: '목록',
+    aiTotal: '합계',
+    aiAsk: '요청: ① 당장 끊을 것 ② 유지할 것 ③ 더 싼 대안(광고형·연간·가족·제휴) ④ 이번 달 실행 순서',
+    aiNeed: '먼저 고정비를 담아 주세요.',
+    disclaimer: '참고용 계산이에요. 요금·해지 조건은 결제 화면과 서비스 공식 안내에서 확인하세요.',
+    icsSummary: '{name} 결제 3일 전 — 해지·변경 확인',
+    icsDesc: '월 {money} · 결제일 {day}일. 해지 전 체크: {checks}',
+    icsCalendarName: '구독 누수 탐지기 알림',
+  };
+
+  STR.en = {
+    appName: 'Subscription Leak Detector',
+    tagline: 'Find leaking subscriptions and fixed costs · cancel plan · savings simulator',
+    langLabel: 'Language',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
+    tabsLabel: 'Sections',
+    tabHome: 'Diagnose',
+    tabAct: 'Cancel',
+    tabSim: 'Simulate',
+
+    heroMonth: 'Monthly fixed costs',
+    heroYear: 'Per year',
+    heroDay: 'Per day',
+    heroScore: 'Leak score',
+    leakLow: 'Little leaking',
+    leakMid: 'Watch out',
+    leakHigh: 'Leaking a lot',
+    leakNone: 'No fixed costs added yet',
+    heroItems: '{n} items',
+    heroNote: 'Prices are typical plans checked in December 2026. Edit them to what you actually pay.',
+    gaugeAria: 'Leak score {v} out of 100',
+
+    alertTitle: 'Leak warnings',
+    alertRareT: 'Paying for what you barely use',
+    alertRareD: '{n} items · {money}/mo — {names}',
+    alertDupT: 'Overlapping subscriptions',
+    alertDupD: '{cats} · {money}/mo you could save',
+    alertAnnualT: 'Switch to yearly billing',
+    alertAnnualD: '{n} plans · {money} a year (based on the usual two months free)',
+    alertDayT: 'Charges pile up on one day',
+    alertDayD: '{n} charges on day {day} · {money}',
+    alertNone: 'No big leak right now. Add more items and we will check again.',
+    alertGoAct: 'See cancel plan',
+    alertGoSim: 'Open simulator',
+    alertNeedItems: 'Add your fixed costs first',
+
+    eqTitle: 'A year of this is',
+    eqChicken: '{n} fried chickens',
+    eqCoffee: '{n} coffees',
+    eqMovie: '{n} movie tickets',
+    eqChickenLab: 'fried chickens',
+    eqCoffeeLab: 'coffees',
+    eqMovieLab: 'movie tickets',
+    leakWaste: '{money}/mo is leaking',
+    eqNote: 'Rough conversion: chicken 23,000 won · coffee 4,500 won · movie 15,000 won.',
+
+    donutTitle: 'Monthly spend by category',
+    donutAria: 'Spending by category doughnut chart',
+    donutEmpty: 'Add items and they will be split by category here.',
+
+    addTitle: 'Add a fixed cost',
+    presetLabel: 'Try an example',
+    presetOffice: 'Office worker bundle',
+    presetStudent: 'Student bundle',
+    presetDone: 'Added {n} example items',
+    presetDup: ' Skipped {n} already added.',
+    catAll: 'All',
+    catalogHint: 'Tap to add. You can edit the amount to what you really pay.',
+    customToggle: 'Enter manually',
+    customHide: 'Close manual entry',
+    fName: 'Name',
+    fNamePh: 'e.g. Gym',
+    fAmount: 'Amount (won)',
+    fCycle: 'Billing cycle',
+    cycleM: 'Monthly',
+    cycleY: 'Once a year',
+    fDay: 'Billing day',
+    dayPh: '1-31',
+    fUsage: 'How often you use it',
+    usageOften: 'Often',
+    usageSometimes: 'Sometimes',
+    usageRare: 'Barely',
+    fCat: 'Category',
+    addBtn: 'Add',
+    addNeedName: 'Please enter a name.',
+    addNeedAmount: 'Please enter an amount of 1 won or more.',
+    added: 'Added {name}.',
+    alreadyIn: 'This one is already added.',
+
+    listTitle: 'My fixed costs',
+    listCount: '{n} items',
+    listEmptyT: 'Nothing added yet',
+    listEmptyD: 'Tap an example bundle or a service above to start.',
+    rowMonthEq: '{money}/mo',
+    rowDay: 'Charged on day {day}',
+    edit: 'Edit',
+    del: 'Delete',
+    deleted: 'Removed {name}',
+    undo: 'Undo',
+    clearAll: 'Clear all',
+    clearAllAsk: 'Remove every item? Undo works for 6 seconds.',
+    clearAllYes: 'Remove all',
+    clearAllNo: 'Cancel',
+    cleared: 'All cleared',
+
+    sheetEdit: 'Edit fixed cost',
+    save: 'Save',
+    close: 'Close',
+    saved: 'Saved.',
+
+    actSumSub: 'Biggest waste risk first',
+    actMonth: '{money}/mo',
+    actYear: '{money}/yr',
+    actMonthShort: 'per month',
+    actYearShort: 'per year',
+    actNoneT: 'Nothing to cancel yet',
+    actNoneD: 'Add fixed costs in the Diagnose tab and each one shows up here.',
+    actBadgeRare: 'Barely used',
+    actBadgeDup: 'Overlapping',
+    actBadgeAnnual: 'Yearly switch',
+    actBadgeOften: 'Often used',
+    actChecks: 'Check before cancelling',
+    actPath: 'How to cancel',
+    actOpen: 'Official site',
+    actStoreApple: 'iPhone subscriptions',
+    actPlayGoogle: 'Play Store subscriptions',
+    actCutOn: 'I will cancel',
+    actCutOff: 'Undo cancel',
+    actCutDone: 'Added to your cancel list. See the yearly saving in the simulator.',
+    actIcs: 'Save D-3 reminder',
+    actIcsDone: 'Reminder file for 3 days before {name} is charged is ready',
+    actSortNote: 'Order = amount x usage risk + overlap and yearly-switch weights',
+    actPathStore: 'If you paid in the app, switch it off in your phone\'s subscription settings.',
+    actPathTelecom: 'Check the contract and exit fee in the carrier or gym app, then cancel.',
+    actPathWeb: 'Service site → sign in → account or membership → cancel',
+    actGuideT: 'Where to cancel, by payment method',
+    actGuideApple: 'iPhone or iPad: Settings -> your name (Apple ID) -> Subscriptions -> the subscription -> Cancel',
+    actGuideGoogle: 'Android: Play Store -> profile -> Payments and subscriptions -> Subscriptions -> the subscription -> Cancel',
+    actGuideWeb: 'Paid on the web: the service site -> sign in -> account or membership -> cancel',
+    actGuideTelecom: 'Phone or internet: carrier app -> my plan -> add-ons and contract -> cancel',
+    actGuideNote: 'Menu names differ by service. If you cannot find it, type "cancel subscription" in their support chat — that is usually fastest.',
+    actNoCheck: 'No specific checks for this item. Read the cancel terms on the payment screen.',
+    actDays: 'Charged on day {day}',
+
+    simTitle: 'What if I cut these?',
+    simHint: 'Pick what you will cut. Items you barely use are already selected.',
+    simNone: 'Pick at least one item to cut.',
+    simNow: 'Now, per month',
+    simYearSave: 'Saved in a year',
+    sim3y: 'In three years',
+    simBarAria: 'Before and after comparison bar',
+    simKeep: 'Remaining',
+    simSave: 'Saved',
+    simEq: 'That is {n} fried chickens a year',
+    simAll: 'Select all',
+    simNoneBtn: 'Clear selection',
+    simSel: '{n} selected · {money}/mo',
+    simEmpty: 'No items to simulate yet.',
+
+    backupTitle: 'Backup and restore',
+    backupHint: 'Saved as a JSON file, no sign-in. Restore it on a new phone and everything comes back.',
+    backupExport: 'Download JSON',
+    backupImport: 'Restore JSON',
+    backupBad: 'This file is not a backup from this app.',
+    backupOk: 'Restored {n} items.',
+    backupEmpty: 'Nothing to download yet.',
+
+    footer: 'No sign-in, no server · everything stays on this device · prices checked December 2026',
+    aiBtn: 'Get an AI savings review',
+    aiCopied: 'Prompt copied. Paste it into ChatGPT or Gemini.',
+    aiCopyFail: 'Copy was blocked. Long-press the text below and copy it.',
+    aiTitle: 'AI savings review prompt',
+    aiIntro: 'Here is my list of subscriptions and fixed costs. Tell me how to stop the yearly leak, in order.',
+    aiList: 'List',
+    aiTotal: 'Total',
+    aiAsk: 'Please give me: 1) cancel now 2) keep 3) cheaper alternatives (ad-supported, yearly, family, partner plans) 4) this month\'s order of actions',
+    aiNeed: 'Add some fixed costs first.',
+    disclaimer: 'Estimate only. Confirm prices and cancel terms on the payment screen and the service\'s official notice.',
+    icsSummary: '3 days before {name} charges — cancel or change',
+    icsDesc: '{money}/mo · billing day {day}. Check before cancelling: {checks}',
+    icsCalendarName: 'Subscription Leak Detector reminders',
+  };
+
+  STR.ja = {
+    appName: 'サブスク漏れ探知機',
+    tagline: '漏れているサブスク・固定費の診断 · 解約アクション · 節約シミュレーター',
+    langLabel: '言語',
+    themeToLight: 'ライトモードにする',
+    themeToDark: 'ダークモードにする',
+    tabsLabel: '機能タブ',
+    tabHome: '漏れ診断',
+    tabAct: '解約アクション',
+    tabSim: '節約シミュ',
+
+    heroMonth: '1か月の固定費',
+    heroYear: '1年では',
+    heroDay: '1日',
+    heroScore: '漏れ指数',
+    leakLow: '漏れは少なめ',
+    leakMid: '注意ゾーン',
+    leakHigh: 'かなり漏れています',
+    leakNone: 'まだ固定費がありません',
+    heroItems: '{n}件',
+    heroNote: '金額は2026年12月に確認した代表的な料金です。実際の支払額に直すとより正確になります。',
+    gaugeAria: '漏れ指数 {v} 点',
+
+    alertTitle: '漏れの警告',
+    alertRareT: 'ほとんど使わないのに払っている',
+    alertRareD: '{n}件 · 月 {money} — {names}',
+    alertDupT: '同じ分野の重複契約',
+    alertDupD: '{cats} · 月 {money} 節約できます',
+    alertAnnualT: '年払いにすると節約',
+    alertAnnualD: '{n}件 · 年 {money}（通常2か月分の割引基準）',
+    alertDayT: '請求日が集中しています',
+    alertDayD: '{day}日に {n}件 · {money}',
+    alertNone: '今は大きな漏れは見当たりません。項目が増えたらまた確認します。',
+    alertGoAct: '解約アクションを見る',
+    alertGoSim: 'シミュレーターを開く',
+    alertNeedItems: '先に固定費を追加してください',
+
+    eqTitle: '1年でこれだけ',
+    eqChicken: 'フライドチキン {n}羽',
+    eqCoffee: 'コーヒー {n}杯',
+    eqMovie: '映画 {n}本',
+    eqChickenLab: '羽のチキン',
+    eqCoffeeLab: '杯のコーヒー',
+    eqMovieLab: '本の映画',
+    leakWaste: '月 {money} 漏れています',
+    eqNote: '目安：チキン 23,000ウォン · コーヒー 4,500ウォン · 映画 15,000ウォン。',
+
+    donutTitle: '分野別の月支出',
+    donutAria: '分野別支出のドーナツグラフ',
+    donutEmpty: '項目を追加すると分野別に分けて表示します。',
+
+    addTitle: '固定費を追加',
+    presetLabel: '例をワンタップで試す',
+    presetOffice: '会社員・一人暮らしセット',
+    presetStudent: '学生・就活生セット',
+    presetDone: '例を{n}件追加しました',
+    presetDup: ' すでにある{n}件は飛ばしました。',
+    catAll: 'すべて',
+    catalogHint: 'タップで追加。金額はあとで実際の支払額に直せます。',
+    customToggle: '自分で入力',
+    customHide: '入力欄を閉じる',
+    fName: '名前',
+    fNamePh: '例：ジム',
+    fAmount: '金額（ウォン）',
+    fCycle: '支払い周期',
+    cycleM: '毎月',
+    cycleY: '年に1回',
+    fDay: '請求日',
+    dayPh: '1〜31',
+    fUsage: '利用頻度',
+    usageOften: 'よく使う',
+    usageSometimes: 'たまに使う',
+    usageRare: 'ほとんど使わない',
+    fCat: '分野',
+    addBtn: '追加',
+    addNeedName: '名前を入力してください。',
+    addNeedAmount: '金額を1ウォン以上で入力してください。',
+    added: '{name}を追加しました。',
+    alreadyIn: 'すでに追加されています。',
+
+    listTitle: '自分の固定費',
+    listCount: '{n}件',
+    listEmptyT: 'まだ固定費がありません',
+    listEmptyD: '上の例セットを押すか、サービスをタップして始めてください。',
+    rowMonthEq: '月 {money}',
+    rowDay: '{day}日払い',
+    edit: '編集',
+    del: '削除',
+    deleted: '{name}を削除しました',
+    undo: '元に戻す',
+    clearAll: '全部消す',
+    clearAllAsk: '追加した項目をすべて消しますか？元に戻せるのは6秒間だけです。',
+    clearAllYes: 'すべて消す',
+    clearAllNo: 'キャンセル',
+    cleared: 'すべて消しました',
+
+    sheetEdit: '固定費を編集',
+    save: '保存',
+    close: '閉じる',
+    saved: '保存しました。',
+
+    actSumSub: '無駄のリスクが大きい順です',
+    actMonth: '月 {money}',
+    actYear: '年 {money}',
+    actMonthShort: '月',
+    actYearShort: '年',
+    actNoneT: '解約する項目はまだありません',
+    actNoneD: '診断タブで固定費を追加すると、ここで1つずつ整理できます。',
+    actBadgeRare: 'ほぼ未使用',
+    actBadgeDup: '重複',
+    actBadgeAnnual: '年払い推奨',
+    actBadgeOften: 'よく使う',
+    actChecks: '解約前のチェック',
+    actPath: '解約の手順',
+    actOpen: '公式サイト',
+    actStoreApple: 'iPhoneのサブスク管理',
+    actPlayGoogle: 'Playストアのサブスク管理',
+    actCutOn: '解約する',
+    actCutOff: '解約をやめる',
+    actCutDone: '解約リストに入れました。節約額はシミュレーターで確認できます。',
+    actIcs: '3日前リマインダーを保存',
+    actIcsDone: '{name}の請求3日前リマインダーを作りました',
+    actSortNote: '順序 = 金額 × 利用リスク + 重複・年払いの重み',
+    actPathStore: 'アプリ内で支払った場合は、スマホのサブスク管理から停止してください。',
+    actPathTelecom: '通信会社・施設のアプリで契約期間と違約金を確認してから解約しましょう。',
+    actPathWeb: '公式サイトにログイン → アカウント・会員情報 → 解約',
+    actGuideT: '支払い方法ごとの解約手順',
+    actGuideApple: 'iPhone・iPad：設定 → 自分の名前（Apple ID）→ サブスクリプション → 対象 → サブスクリプションをキャンセル',
+    actGuideGoogle: 'Android：Playストア → プロフィール → お支払いと定期購入 → 定期購入 → 対象 → 解約',
+    actGuideWeb: 'Web決済：サービス公式サイト → ログイン → アカウント・会員情報 → 解約',
+    actGuideTelecom: '通信・インターネット：通信会社アプリ → 契約情報 → 付加サービス・契約期間 → 解約',
+    actGuideNote: 'メニュー名はサービスごとに違います。見つからないときはサポートチャットに「サブスク解約」と入力するのが一番早いです。',
+    actNoCheck: 'この項目に個別チェックはありません。支払い画面で解約条件を確認してください。',
+    actDays: '{day}日払い',
+
+    simTitle: 'これを止めたらどれだけ貯まる？',
+    simHint: '止める項目を選んでください。ほとんど使っていない項目を最初から選んであります。',
+    simNone: '止める項目を1つ以上選んでください。',
+    simNow: '今の1か月',
+    simYearSave: '1年の節約',
+    sim3y: '3年では',
+    simBarAria: '節約前後の比較バー',
+    simKeep: '残る固定費',
+    simSave: '節約',
+    simEq: '1年でフライドチキン{n}羽分です',
+    simAll: 'すべて選択',
+    simNoneBtn: '選択を解除',
+    simSel: '{n}件選択 · 月 {money}',
+    simEmpty: '項目がないためシミュレーションできません。',
+
+    backupTitle: 'バックアップと復元',
+    backupHint: 'ログイン不要のJSONファイルで保存します。新しい端末で復元すればそのまま戻ります。',
+    backupExport: 'JSONを保存',
+    backupImport: 'JSONを復元',
+    backupBad: 'このファイルはこのアプリのバックアップではありません。',
+    backupOk: '{n}件を復元しました。',
+    backupEmpty: '保存する項目がありません。',
+
+    footer: 'ログイン・サーバーなし · 内容はこの端末だけに保存 · 料金は2026年12月確認時点',
+    aiBtn: 'AIに節約診断を頼む',
+    aiCopied: '診断プロンプトをコピーしました。ChatGPTやGeminiに貼り付けてください。',
+    aiCopyFail: 'コピーできませんでした。下の文章を長押ししてコピーしてください。',
+    aiTitle: 'AI節約診断プロンプト',
+    aiIntro: '以下は私のサブスク・固定費の一覧です。1年で漏れているお金を減らす順番に整理してください。',
+    aiList: '一覧',
+    aiTotal: '合計',
+    aiAsk: '依頼：① すぐ解約するもの ② 残すもの ③ より安い代替（広告付き・年払い・家族・提携）④ 今月の実行順',
+    aiNeed: '先に固定費を追加してください。',
+    disclaimer: '参考の計算です。料金と解約条件は支払い画面と公式案内で確認してください。',
+    icsSummary: '{name} 請求3日前 — 解約・変更の確認',
+    icsDesc: '月 {money} · 請求日 {day}日。解約前チェック：{checks}',
+    icsCalendarName: 'サブスク漏れ探知機のリマインダー',
+  };
+
+  STR.zh = {
+    appName: '订阅漏水检测器',
+    tagline: '找出漏钱的订阅与固定支出 · 取消行动 · 省钱模拟',
+    langLabel: '语言',
+    themeToLight: '切换到浅色模式',
+    themeToDark: '切换到深色模式',
+    tabsLabel: '功能标签',
+    tabHome: '漏水诊断',
+    tabAct: '取消行动',
+    tabSim: '省钱模拟',
+
+    heroMonth: '每月固定支出',
+    heroYear: '一年就是',
+    heroDay: '每天',
+    heroScore: '漏水指数',
+    leakLow: '漏水较少',
+    leakMid: '需要注意',
+    leakHigh: '漏水严重',
+    leakNone: '还没有添加固定支出',
+    heroItems: '{n} 项',
+    heroNote: '金额是2026年12月查到的常见套餐价格，改成你实际支付的金额会更准确。',
+    gaugeAria: '漏水指数 {v} 分',
+
+    alertTitle: '漏水警示',
+    alertRareT: '几乎不用却一直在付',
+    alertRareD: '{n} 项 · 每月 {money} — {names}',
+    alertDupT: '同类订阅重复',
+    alertDupD: '{cats} · 每月可省 {money}',
+    alertAnnualT: '改成年付可以省',
+    alertAnnualD: '{n} 项 · 每年 {money}（按常见的两个月免费估算）',
+    alertDayT: '扣款日集中',
+    alertDayD: '{day} 日 {n} 笔 · {money}',
+    alertNone: '现在没有明显漏水。项目多了我再帮你检查。',
+    alertGoAct: '查看取消行动',
+    alertGoSim: '打开省钱模拟',
+    alertNeedItems: '请先添加固定支出',
+
+    eqTitle: '一年就是这些',
+    eqChicken: '{n} 只炸鸡',
+    eqCoffee: '{n} 杯咖啡',
+    eqMovie: '{n} 张电影票',
+    eqChickenLab: '只炸鸡',
+    eqCoffeeLab: '杯咖啡',
+    eqMovieLab: '张电影票',
+    leakWaste: '每月漏掉 {money}',
+    eqNote: '换算参考：炸鸡 23,000 韩元 · 咖啡 4,500 韩元 · 电影 15,000 韩元。',
+
+    donutTitle: '按类别每月支出',
+    donutAria: '按类别的支出圆环图',
+    donutEmpty: '添加项目后会在这里按类别分组显示。',
+
+    addTitle: '添加固定支出',
+    presetLabel: '一键试用示例',
+    presetOffice: '上班族·独居示例',
+    presetStudent: '学生·求职者示例',
+    presetDone: '已添加 {n} 个示例',
+    presetDup: ' 已跳过已有的 {n} 个。',
+    catAll: '全部',
+    catalogHint: '点一下就添加。之后可以把金额改成你实际支付的数。',
+    customToggle: '直接输入',
+    customHide: '收起输入',
+    fName: '名称',
+    fNamePh: '例如：健身房',
+    fAmount: '金额（韩元）',
+    fCycle: '扣款周期',
+    cycleM: '每月',
+    cycleY: '每年一次',
+    fDay: '扣款日',
+    dayPh: '1~31',
+    fUsage: '使用频率',
+    usageOften: '经常用',
+    usageSometimes: '偶尔用',
+    usageRare: '几乎不用',
+    fCat: '类别',
+    addBtn: '添加',
+    addNeedName: '请填写名称。',
+    addNeedAmount: '请填写 1 韩元以上的金额。',
+    added: '已添加 {name}。',
+    alreadyIn: '已经添加过了。',
+
+    listTitle: '我的固定支出',
+    listCount: '{n} 项',
+    listEmptyT: '还没有添加固定支出',
+    listEmptyD: '点上面的示例组合或直接点服务开始。',
+    rowMonthEq: '每月 {money}',
+    rowDay: '{day} 日扣款',
+    edit: '编辑',
+    del: '删除',
+    deleted: '已删除 {name}',
+    undo: '撤销',
+    clearAll: '全部清空',
+    clearAllAsk: '要清空所有项目吗？撤销只在 6 秒内有效。',
+    clearAllYes: '全部清空',
+    clearAllNo: '取消',
+    cleared: '已全部清空',
+
+    sheetEdit: '编辑固定支出',
+    save: '保存',
+    close: '关闭',
+    saved: '已保存。',
+
+    actSumSub: '浪费风险最大的排在前面',
+    actMonth: '每月 {money}',
+    actYear: '每年 {money}',
+    actMonthShort: '每月',
+    actYearShort: '每年',
+    actNoneT: '还没有可取消的项目',
+    actNoneD: '在诊断标签中添加固定支出后，这里会逐项列出。',
+    actBadgeRare: '几乎不用',
+    actBadgeDup: '重复',
+    actBadgeAnnual: '建议年付',
+    actBadgeOften: '经常用',
+    actChecks: '取消前检查',
+    actPath: '取消方式',
+    actOpen: '官方网站',
+    actStoreApple: 'iPhone 订阅管理',
+    actPlayGoogle: 'Play 商店订阅管理',
+    actCutOn: '我要取消',
+    actCutOff: '撤销取消',
+    actCutDone: '已加入取消清单。可以在模拟里看到一年省下的钱。',
+    actIcs: '保存提前 3 天提醒',
+    actIcsDone: '已生成 {name} 扣款前 3 天的提醒文件',
+    actSortNote: '顺序 = 金额 × 使用风险 + 重复与年付加权',
+    actPathStore: '如果是在应用内付款，要在手机的订阅管理里关闭。',
+    actPathTelecom: '先在运营商或健身房应用里确认合约和违约金，再取消。',
+    actPathWeb: '服务官网 → 登录 → 账户或会员管理 → 取消',
+    actGuideT: '按付款方式的取消路径',
+    actGuideApple: 'iPhone 或 iPad：设置 → 你的名字（Apple ID）→ 订阅 → 该订阅 → 取消订阅',
+    actGuideGoogle: '安卓：Play 商店 → 头像 → 付款和订阅 → 订阅 → 该订阅 → 取消',
+    actGuideWeb: '网页付款：服务官网 → 登录 → 账户或会员管理 → 取消',
+    actGuideTelecom: '通信、宽带：运营商应用 → 我的套餐 → 附加服务与合约 → 取消',
+    actGuideNote: '各服务的菜单名称不同。找不到时在客服聊天里输入“取消订阅”通常最快。',
+    actNoCheck: '这一项没有单独的检查要点。请在付款页面确认取消条款。',
+    actDays: '{day} 日扣款',
+
+    simTitle: '停掉这些能攒多少？',
+    simHint: '选择要停掉的项目。几乎不用的项目已经默认勾选。',
+    simNone: '请至少选择一个要停掉的项目。',
+    simNow: '现在每月',
+    simYearSave: '一年省下',
+    sim3y: '三年就是',
+    simBarAria: '省钱前后对比条',
+    simKeep: '剩余支出',
+    simSave: '省下',
+    simEq: '一年相当于 {n} 只炸鸡',
+    simAll: '全选',
+    simNoneBtn: '取消选择',
+    simSel: '已选 {n} 项 · 每月 {money}',
+    simEmpty: '还没有项目，无法模拟。',
+
+    backupTitle: '备份与恢复',
+    backupHint: '不用登录，保存成 JSON 文件。换手机恢复后内容会原样回来。',
+    backupExport: '下载 JSON',
+    backupImport: '恢复 JSON',
+    backupBad: '这个文件不是本应用的备份。',
+    backupOk: '已恢复 {n} 个项目。',
+    backupEmpty: '还没有可下载的项目。',
+
+    footer: '无需登录、没有服务器 · 内容只存在这台设备 · 价格为2026年12月核对',
+    aiBtn: '让 AI 做省钱诊断',
+    aiCopied: '诊断提示已复制，粘贴到 ChatGPT 或 Gemini 即可。',
+    aiCopyFail: '复制被阻止了，请长按下面的文字复制。',
+    aiTitle: 'AI 省钱诊断提示',
+    aiIntro: '下面是我的订阅和固定支出清单，请按减少一年漏钱的顺序整理。',
+    aiList: '清单',
+    aiTotal: '合计',
+    aiAsk: '请给我：① 立刻取消 ② 保留 ③ 更便宜的替代（广告版·年付·家庭·合作套餐）④ 这个月的执行顺序',
+    aiNeed: '请先添加固定支出。',
+    disclaimer: '仅供参考的计算。价格和取消条件请以付款页面和官方说明为准。',
+    icsSummary: '{name} 扣款前 3 天 — 确认取消或更改',
+    icsDesc: '每月 {money} · 扣款日 {day} 日。取消前检查：{checks}',
+    icsCalendarName: '订阅漏水检测器提醒',
+  };
+
+  var API = {
+    LANGS: LANGS,
+    LANG_NAME: LANG_NAME,
+    LANG_SHORT: LANG_SHORT,
+    LOCALE: LOCALE,
+    STR: STR,
+    CATS: CATS,
+    DUP_CATS: DUP_CATS,
+    CATALOG: CATALOG,
+    CHECKS: CHECKS,
+    PRESETS: PRESETS,
+    STORE_URLS: STORE_URLS,
+    PROMPT_STATIC: PROMPT_STATIC
+  };
+  root.SLD = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 구독 누수 탐지기 — 계산 엔진 (순수 함수 · 외부 요청 없음)
+   월 환산 · 분야 합계 · 누수 지수 · 경고 · 우선순위 · 체감 환산 · .ics 생성 */
+(function (root) {
+  'use strict';
+  var D = root.SLD;
+
+  var EQ_PRICE = { chicken: 23000, coffee: 4500, movie: 15000 };
+  var USE_W = { rare: 3, sometimes: 1.6, often: 1 };
+
+  function fmtNum(n) {
+    n = Math.round(n);
+    var neg = n < 0;
+    n = Math.abs(n);
+    var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  }
+
+  function money(n, lang) {
+    var s = fmtNum(n);
+    return lang === 'ko' ? s + '원' : '₩' + s;
+  }
+
+  function shortMoney(n, lang) {
+    /* 큰 금액을 만 원 단위로도 보여 준다: 1,320,000 -> 132만 원 */
+    var v = Math.round(n);
+    if (v >= 100000) {
+      var man = Math.round(v / 10000);
+      if (lang === 'ko') return fmtNum(man) + '만 원';
+      if (lang === 'ja') return fmtNum(man) + '万ウォン';
+      if (lang === 'zh') return fmtNum(man) + '万韩元';
+      return '₩' + fmtNum(v);
+    }
+    return money(v, lang);
+  }
+
+  function monthly(it) {
+    var a = Number(it.amount) || 0;
+    return it.cycle === 'y' ? a / 12 : a;
+  }
+
+  function yearly(it) {
+    var a = Number(it.amount) || 0;
+    return it.cycle === 'y' ? a : a * 12;
+  }
+
+  function totals(items) {
+    var m = 0;
+    for (var i = 0; i < items.length; i++) m += monthly(items[i]);
+    return { month: m, year: m * 12, day: m * 12 / 365, n: items.length };
+  }
+
+  function catTotals(items) {
+    var map = {}, order = [];
+    for (var i = 0; i < items.length; i++) {
+      var c = items[i].cat || 'etc';
+      if (!map[c]) { map[c] = 0; order.push(c); }
+      map[c] += monthly(items[i]);
+    }
+    var arr = order.map(function (c) { return { cat: c, amount: map[c] }; });
+    arr.sort(function (a, b) { return b.amount - a.amount; });
+    return arr;
+  }
+
+  function catMeta(id) {
+    for (var i = 0; i < D.CATS.length; i++) if (D.CATS[i].id === id) return D.CATS[i];
+    return D.CATS[D.CATS.length - 1];
+  }
+
+  function catName(id, lang) {
+    var m = catMeta(id);
+    return m[lang] || m.ko;
+  }
+
+  /* 같은 분야 중복: 가장 비싼 하나만 남겼을 때 아끼는 금액 */
+  function dupInfo(items) {
+    var out = { saving: 0, cats: [] };
+    for (var k = 0; k < D.DUP_CATS.length; k++) {
+      var cat = D.DUP_CATS[k], list = [];
+      for (var i = 0; i < items.length; i++) if ((items[i].cat || 'etc') === cat) list.push(items[i]);
+      if (list.length < 2) continue;
+      var sum = 0, max = 0;
+      for (var j = 0; j < list.length; j++) { var m = monthly(list[j]); sum += m; if (m > max) max = m; }
+      out.saving += sum - max;
+      out.cats.push({ cat: cat, n: list.length, extra: sum - max });
+    }
+    out.cats.sort(function (a, b) { return b.extra - a.extra; });
+    return out;
+  }
+
+  function rareMonthly(items) {
+    var s = 0;
+    for (var i = 0; i < items.length; i++) if (items[i].usage === 'rare') s += monthly(items[i]);
+    return s;
+  }
+
+  /* 연간 결제 전환: 통상 2개월치(약 17%) 할인 기준 */
+  function annualSwitch(items) {
+    var list = [], saveMonth = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.cycle === 'y') continue;
+      if (it.usage === 'rare') continue;
+      var m = monthly(it);
+      if (m <= 0) continue;
+      list.push({ item: it, yearly: m * 2 });
+      saveMonth += m * 2 / 12;
+    }
+    return { list: list, yearSave: saveMonth * 12, monthSave: saveMonth };
+  }
+
+  function dayClusters(items) {
+    var map = {}, best = null;
+    for (var i = 0; i < items.length; i++) {
+      var d = Number(items[i].day) || 0;
+      if (!d) continue;
+      if (!map[d]) map[d] = { day: d, n: 0, amount: 0, names: [] };
+      map[d].n++;
+      map[d].amount += monthly(items[i]);
+      map[d].names.push(items[i].name);
+    }
+    for (var k in map) if (map.hasOwnProperty(k)) {
+      if (!best || map[k].n > best.n) best = map[k];
+    }
+    return best && best.n >= 3 ? best : null;
+  }
+
+  function leakScore(items) {
+    if (!items.length) return 0;
+    var t = totals(items).month;
+    if (t <= 0) return 0;
+    var waste = rareMonthly(items) + dupInfo(items).saving;
+    var v = Math.round(waste / t * 120);
+    if (v < 4) v = 4;
+    if (v > 97) v = 97;
+    return v;
+  }
+
+  function leakLevel(score) {
+    if (score <= 0) return 'none';
+    if (score < 20) return 'low';
+    if (score < 45) return 'mid';
+    return 'high';
+  }
+
+  function priority(it, dupSet) {
+    var m = monthly(it);
+    var s = m * (USE_W[it.usage] || 1);
+    if (dupSet[it.id]) s += m * 0.8;
+    if (it.usage === 'rare') s += m * 0.6;
+    if (it.cycle === 'm' && it.usage !== 'rare') s += m * 0.15;
+    return s;
+  }
+
+  function dupIds(items) {
+    var set = {};
+    for (var k = 0; k < D.DUP_CATS.length; k++) {
+      var cat = D.DUP_CATS[k], list = [];
+      for (var i = 0; i < items.length; i++) if ((items[i].cat || 'etc') === cat) list.push(items[i]);
+      if (list.length < 2) continue;
+      var max = 0;
+      for (var j = 0; j < list.length; j++) max = Math.max(max, monthly(list[j]));
+      for (var q = 0; q < list.length; q++) if (monthly(list[q]) < max) set[list[q].id] = true;
+    }
+    return set;
+  }
+
+  function sortedForAction(items) {
+    var ds = dupIds(items);
+    return items.slice().sort(function (a, b) {
+      return priority(b, ds) - priority(a, ds);
+    });
+  }
+
+  function equiv(yearMoney) {
+    return {
+      chicken: Math.floor(yearMoney / EQ_PRICE.chicken),
+      coffee: Math.floor(yearMoney / EQ_PRICE.coffee),
+      movie: Math.floor(yearMoney / EQ_PRICE.movie),
+      price: EQ_PRICE
+    };
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function nextOccurrence(day, cycle, from) {
+    var d = Math.min(31, Math.max(1, Number(day) || 1));
+    var base = from || new Date();
+    var y = base.getFullYear(), m = base.getMonth(), dd = base.getDate();
+    if (dd >= d) m += 1;
+    if (m > 11) { m = 0; y += 1; }
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d, last));
+  }
+
+  function icsEscape(s) {
+    return String(s || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+
+  function fold(line) {
+    /* RFC 5545: 75 옥텟에서 줄바꿈 */
+    var out = '', bytes = 0, i;
+    for (i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var add = ch.charCodeAt(0) > 127 ? 3 : 1;
+      if (bytes + add > 73) { out += '\r\n '; bytes = 1; }
+      out += ch; bytes += add;
+    }
+    return out;
+  }
+
+  function icsFor(it, lang, checks) {
+    var S = D.STR[lang] || D.STR.ko;
+    var start = nextOccurrence(it.day, it.cycle);
+    var end = new Date(start.getTime() + 86400000);
+    var dstr = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+    var summary = S.icsSummary.replace('{name}', it.name);
+    var desc = S.icsDesc.replace('{money}', money(monthly(it), lang))
+      .replace('{day}', String(it.day || 1))
+      .replace('{checks}', checks || '-');
+    var stamp = new Date();
+    var utcs = stamp.getUTCFullYear() + pad(stamp.getUTCMonth() + 1) + pad(stamp.getUTCDate()) + 'T'
+      + pad(stamp.getUTCHours()) + pad(stamp.getUTCMinutes()) + pad(stamp.getUTCSeconds()) + 'Z';
+    var rule = it.cycle === 'y'
+      ? 'RRULE:FREQ=YEARLY'
+      : 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + Math.min(31, Math.max(1, Number(it.day) || 1));
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Sub Leak Detector//KO//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + icsEscape(S.icsCalendarName),
+      'BEGIN:VEVENT',
+      'UID:sld-' + it.id + '@local',
+      'DTSTAMP:' + utcs,
+      'DTSTART;VALUE=DATE:' + dstr(start),
+      'DTEND;VALUE=DATE:' + dstr(end),
+      rule,
+      'SUMMARY:' + icsEscape(summary),
+      'DESCRIPTION:' + icsEscape(desc),
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM',
+      'TRIGGER:-P3D',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEscape(summary),
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR',
+      ''
+    ];
+    return lines.map(fold).join('\r\n');
+  }
+
+  function promptText(items, lang) {
+    var S = D.STR[lang] || D.STR.ko;
+    var t = totals(items);
+    var rows = items.map(function (it) {
+      return '- ' + it.name + ': ' + money(it.amount, lang) + ' / ' +
+        (it.cycle === 'y' ? S.cycleY : S.cycleM) + ', ' +
+        (it.usage === 'rare' ? S.usageRare : it.usage === 'sometimes' ? S.usageSometimes : S.usageOften);
+    });
+    return [
+      S.aiIntro, '',
+      S.aiList + ' (' + items.length + ')', rows.join('\n'), '',
+      S.aiTotal + ': ' + money(t.month, lang) + ' / ' + (lang === 'ko' ? '월' : 'mo') + ' · ' + money(t.year, lang) + ' / ' + (lang === 'ko' ? '년' : 'yr'), '',
+      S.aiAsk
+    ].join('\n');
+  }
+
+  function uid() {
+    return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function slug(s) {
+    return String(s || 'item').replace(/[^\w\uac00-\ud7a3-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'item';
+  }
+
+  var API = {
+    fmtNum: fmtNum, money: money, shortMoney: shortMoney,
+    monthly: monthly, yearly: yearly, totals: totals, catTotals: catTotals,
+    catMeta: catMeta, catName: catName, dupInfo: dupInfo, rareMonthly: rareMonthly,
+    annualSwitch: annualSwitch, dayClusters: dayClusters, leakScore: leakScore,
+    leakLevel: leakLevel, sortedForAction: sortedForAction, dupIds: dupIds,
+    equiv: equiv, icsFor: icsFor, promptText: promptText, uid: uid, slug: slug,
+    nextOccurrence: nextOccurrence, EQ_PRICE: EQ_PRICE
+  };
+  root.SLD_E = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* 구독 누수 탐지기 — 화면 동작 (단일 파일 · 외부 요청 없음 · confirm/alert/prompt 미사용) */
+(function () {
+  'use strict';
+
+  var D = window.SLD, E = window.SLD_E;
+  var IS_MINI = !!window.__SLD_MINI;
+  var K_UI = 'sld.ui', K_ORDER = 'sld.order', K_ITEM = 'sld.item.', K_SNAP = 'sld.snapshot';
+
+  var state = {
+    lang: 'ko',
+    theme: 'dark',
+    tab: 'home',
+    items: [],
+    editId: null,
+    catFilter: 'all',
+    undo: null,
+    undoTimer: null,
+    toastTimer: null
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function T(k, vars) {
+    var s = (D.STR[state.lang] && D.STR[state.lang][k]) || D.STR.ko[k] || k;
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (_, key) {
+        return vars[key] !== undefined && vars[key] !== null ? String(vars[key]) : '{' + key + '}';
+      });
+    }
+    return s;
+  }
+
+  function money(n) { return E.money(n, state.lang); }
+  function nameOf(it) {
+    if (it.sid && it.nlat) return state.lang === 'ko' ? (it.nko || it.nlat) : it.nlat;
+    return it.name || '';
+  }
+  function catName(id) { return E.catName(id, state.lang); }
+
+  /* ------------------------------------------------------------- storage */
+  function read(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      if (!v) return fallback;
+      return JSON.parse(v);
+    } catch (e) { return fallback; }
+  }
+  function write(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function drop(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function loadAll() {
+    var ui = read(K_UI, null);
+    if (ui && typeof ui === 'object') {
+      if (D.LANGS.indexOf(ui.lang) >= 0) state.lang = ui.lang;
+      if (ui.theme === 'light' || ui.theme === 'dark') state.theme = ui.theme;
+      if (ui.tab === 'home' || ui.tab === 'act' || ui.tab === 'sim') state.tab = ui.tab;
+    } else {
+      var nav = (navigator.language || 'ko').toLowerCase();
+      if (nav.indexOf('ko') === 0) state.lang = 'ko';
+      else if (nav.indexOf('ja') === 0) state.lang = 'ja';
+      else if (nav.indexOf('zh') === 0) state.lang = 'zh';
+      else state.lang = 'en';
+      try {
+        state.theme = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      } catch (e) {}
+    }
+    var order = read(K_ORDER, []);
+    if (!Array.isArray(order)) order = [];
+    state.items = [];
+    for (var i = 0; i < order.length; i++) {
+      var it = read(K_ITEM + order[i], null);
+      if (it && it.id) state.items.push(normalize(it));
+    }
+  }
+
+  function normalize(it) {
+    it.amount = Math.max(0, Number(it.amount) || 0);
+    it.cycle = it.cycle === 'y' ? 'y' : 'm';
+    it.day = Math.min(31, Math.max(1, Number(it.day) || 1));
+    it.usage = (it.usage === 'rare' || it.usage === 'often') ? it.usage : 'sometimes';
+    it.cat = it.cat || 'etc';
+    it.cut = !!it.cut;
+    it.sim = it.sim === undefined ? it.usage === 'rare' : !!it.sim;
+    return it;
+  }
+
+  function saveItem(it) {
+    normalize(it);
+    write(K_ITEM + it.id, it);
+    saveOrder();
+  }
+  function saveOrder() {
+    write(K_ORDER, state.items.map(function (x) { return x.id; }));
+  }
+  function saveUI() {
+    write(K_UI, { lang: state.lang, theme: state.theme, tab: state.tab });
+  }
+
+  function addItem(data) {
+    var it = normalize({
+      id: E.uid(),
+      name: data.name || '',
+      sid: data.sid || '',
+      nko: data.nko || '',
+      nlat: data.nlat || '',
+      amount: data.amount,
+      cycle: data.cycle,
+      day: data.day,
+      usage: data.usage,
+      cat: data.cat,
+      cut: !!data.cut,
+      sim: data.sim
+    });
+    state.items.push(it);
+    saveItem(it);
+    return it;
+  }
+
+  /* --------------------------------------------------------------- toast */
+  function toast(msg, ms) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { t.hidden = true; }, ms || 2400);
+  }
+
+  /* ---------------------------------------------------------------- undo */
+  function showUndo(text, fn) {
+    var bar = $('undoBar'), prog = $('undoProg');
+    state.undo = fn;
+    $('undoText').textContent = text;
+    bar.hidden = false;
+    var left = 6;
+    $('undoSec').textContent = String(left);
+    prog.style.animation = 'none';
+    void prog.offsetWidth;
+    prog.style.animation = '';
+    if (state.undoTimer) clearInterval(state.undoTimer);
+    state.undoTimer = setInterval(function () {
+      left -= 1;
+      $('undoSec').textContent = String(Math.max(0, left));
+      if (left <= 0) hideUndo();
+    }, 1000);
+  }
+  function hideUndo() {
+    $('undoBar').hidden = true;
+    if (state.undoTimer) { clearInterval(state.undoTimer); state.undoTimer = null; }
+    state.undo = null;
+  }
+
+  /* --------------------------------------------------------------- modal */
+  function openSheet(title, bodyHTML, onMount) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHTML;
+    $('modal').hidden = false;
+    if (onMount) onMount($('modalBody'));
+  }
+  function closeSheet() {
+    $('modal').hidden = true;
+    $('modalBody').innerHTML = '';
+  }
+
+  /* ------------------------------------------------------------- render */
+  function applyStaticText() {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = T(nodes[i].getAttribute('data-i18n'));
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var j = 0; j < arias.length; j++) arias[j].setAttribute('aria-label', T(arias[j].getAttribute('data-i18n-aria')));
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var k = 0; k < phs.length; k++) phs[k].setAttribute('placeholder', T(phs[k].getAttribute('data-i18n-ph')));
+    document.title = T('appName');
+    $('langCur').textContent = D.LANG_SHORT[state.lang];
+    var pl = document.querySelectorAll('.promptlink');
+    for (var m = 0; m < pl.length; m++) pl[m].hidden = pl[m].getAttribute('data-lang') !== state.lang;
+    var tb = $('themeBtn');
+    var toLight = state.theme === 'dark';
+    tb.textContent = toLight ? '☀️' : '🌙';
+    tb.setAttribute('aria-label', T(toLight ? 'themeToLight' : 'themeToDark'));
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#070D13' : '#EDF2F2');
+    applyStaticText();
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    saveUI();
+    applyStaticText();
+    renderAll();
+  }
+
+  /* 담은 목록 요약 사본 — AI에게 넘길 때 한 키만 읽으면 되도록(화면이 자동으로 갱신) */
+  function syncSnapshot() {
+    var t = E.totals(state.items);
+    write(K_SNAP, {
+      app: 'sub-leak-detector',
+      lang: state.lang,
+      updated: new Date().toISOString(),
+      leak: E.leakScore(state.items),
+      month: Math.round(t.month),
+      year: Math.round(t.year),
+      items: state.items.map(function (x) {
+        return { name: nameOf(x), amount: x.amount, cycle: x.cycle, day: x.day,
+          usage: x.usage, cat: x.cat, cut: !!x.cut, sim: !!x.sim };
+      })
+    });
+  }
+
+  function renderAll() {
+    renderHero();
+    renderAlerts();
+    renderEq();
+    renderDonut();
+    renderCatalog();
+    renderList();
+    renderActions();
+    renderSim();
+    applySimSel();
+    syncSnapshot();
+  }
+
+  /* ---------------------------------------------------------------- hero */
+  function renderHero() {
+    var t = E.totals(state.items);
+    $('monthTotal').textContent = money(t.month);
+    $('yearTotal').textContent = money(t.year);
+    $('dayTotal').textContent = money(t.day);
+    $('heroItems').textContent = t.n ? T('heroItems', { n: t.n }) : '';
+
+    var score = E.leakScore(state.items);
+    var lvl = E.leakLevel(score);
+    $('gaugeNum').textContent = String(score);
+    var box = $('gaugeBox');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', T('gaugeAria', { v: score }));
+    var arc = $('gaugeArc');
+    arc.setAttribute('stroke-dasharray', score + ' 100');
+    var color = lvl === 'high' ? 'var(--coral)' : lvl === 'mid' ? 'var(--amber)' : 'var(--cyan)';
+    arc.setAttribute('stroke', lvl === 'none' ? 'var(--line2)' : color);
+    $('gaugeReadout').className = 'greadout lv-' + lvl;
+    $('gaugeNeedle').setAttribute('transform', 'rotate(' + (-90 + score * 1.8) + ' 110 112)');
+
+    var badge = $('leakBadge');
+    badge.className = 'leakbadge' + (lvl === 'none' ? '' : ' lv-' + lvl);
+    badge.textContent = lvl === 'none' ? '—' : (lvl === 'high' ? '🚰 ' : lvl === 'mid' ? '⚠️ ' : '✅ ') + T('leak' + (lvl === 'low' ? 'Low' : lvl === 'mid' ? 'Mid' : 'High'));
+    var waste = E.rareMonthly(state.items) + E.dupInfo(state.items).saving;
+    $('leakLevel').textContent = t.n ? T('leakWaste', { money: money(waste) }) : T('leakNone');
+  }
+
+  /* -------------------------------------------------------------- alerts */
+  function renderAlerts() {
+    var box = $('alertList');
+    var items = state.items;
+    var out = [];
+    if (!items.length) {
+      out.push('<div class="alert k-none"><span class="aico" aria-hidden="true">💧</span><div class="abody"><h3>' +
+        esc(T('alertNeedItems')) + '</h3><p>' + esc(T('alertNone')) + '</p></div></div>');
+      box.innerHTML = out.join('');
+      return;
+    }
+    var r = E.rareMonthly(items);
+    if (r > 0) {
+      var rareNames = items.filter(function (x) { return x.usage === 'rare'; })
+        .map(function (x) { return nameOf(x); }).slice(0, 3).join(', ');
+      out.push('<div class="alert k-rare"><span class="aico" aria-hidden="true">🩸</span><div class="abody"><h3>' +
+        esc(T('alertRareT')) + '</h3><p>' + esc(T('alertRareD', {
+          n: items.filter(function (x) { return x.usage === 'rare'; }).length,
+          money: money(r), names: rareNames
+        })) + '</p></div></div>');
+    }
+    var dup = E.dupInfo(items);
+    if (dup.cats.length) {
+      var cn = dup.cats.map(function (c) { return catName(c.cat) + ' ' + c.n; }).join(' · ');
+      out.push('<div class="alert k-dup"><span class="aico" aria-hidden="true">👯</span><div class="abody"><h3>' +
+        esc(T('alertDupT')) + '</h3><p>' + esc(T('alertDupD', { cats: cn, money: money(dup.saving) })) + '</p></div></div>');
+    }
+    var an = E.annualSwitch(items);
+    if (an.list.length) {
+      out.push('<div class="alert k-annual"><span class="aico" aria-hidden="true">📅</span><div class="abody"><h3>' +
+        esc(T('alertAnnualT')) + '</h3><p>' + esc(T('alertAnnualD', { n: an.list.length, money: money(an.yearSave) })) + '</p></div></div>');
+    }
+    var dc = E.dayClusters(items);
+    if (dc) {
+      out.push('<div class="alert k-day"><span class="aico" aria-hidden="true">📌</span><div class="abody"><h3>' +
+        esc(T('alertDayT')) + '</h3><p>' + esc(T('alertDayD', { day: dc.day, n: dc.n, money: money(dc.amount) })) + '</p></div></div>');
+    }
+    if (!out.length) {
+      out.push('<div class="alert k-none"><span class="aico" aria-hidden="true">✅</span><div class="abody"><p>' + esc(T('alertNone')) + '</p></div></div>');
+    }
+    box.innerHTML = out.join('');
+  }
+
+  /* --------------------------------------------------------- equivalents */
+  function renderEq() {
+    var t = E.totals(state.items);
+    var q = E.equiv(t.year);
+    var row = $('eqRow');
+    row.innerHTML =
+      '<div class="eqchip"><span class="eico" aria-hidden="true">🍗</span><b>' + E.fmtNum(q.chicken) + '</b><span class="elab">' + esc(T('eqChickenLab')) + '</span></div>' +
+      '<div class="eqchip"><span class="eico" aria-hidden="true">☕</span><b>' + E.fmtNum(q.coffee) + '</b><span class="elab">' + esc(T('eqCoffeeLab')) + '</span></div>' +
+      '<div class="eqchip"><span class="eico" aria-hidden="true">🎬</span><b>' + E.fmtNum(q.movie) + '</b><span class="elab">' + esc(T('eqMovieLab')) + '</span></div>';
+  }
+
+  /* --------------------------------------------------------------- donut */
+  function renderDonut() {
+    var svg = $('donut'), bars = $('catBars');
+    var list = E.catTotals(state.items), total = E.totals(state.items).month;
+    var circ = '<circle cx="60" cy="60" r="46" fill="none" stroke="var(--line)" stroke-width="14"/>';
+    if (!list.length || total <= 0) {
+      svg.innerHTML = circ;
+      bars.innerHTML = '';
+      $('donutEmpty').hidden = false;
+      $('donutTotal').textContent = money(0);
+      $('catCount').textContent = '0';
+      return;
+    }
+    $('donutEmpty').hidden = true;
+    var off = 0, seg = '';
+    for (var i = 0; i < list.length; i++) {
+      var pct = list[i].amount / total * 100;
+      seg += '<circle cx="60" cy="60" r="46" fill="none" stroke="' + E.catMeta(list[i].cat).color +
+        '" stroke-width="14" pathLength="100" stroke-dasharray="' + pct.toFixed(2) + ' 100" stroke-dashoffset="' +
+        (-off).toFixed(2) + '" transform="rotate(-90 60 60)"/>';
+      off += pct;
+    }
+    svg.innerHTML = circ + seg;
+    $('donutTotal').textContent = E.shortMoney(total, state.lang);
+    $('catCount').textContent = String(list.length);
+
+    var max = list[0].amount;
+    var rows = '';
+    for (var j = 0; j < list.length; j++) {
+      var c = E.catMeta(list[j].cat);
+      rows += '<li class="catbar"><i class="cdot" style="background:' + c.color + '"></i>' +
+        '<span class="cname">' + esc(catName(list[j].cat)) + '</span>' +
+        '<span class="camt">' + esc(money(list[j].amount)) + ' · ' + Math.round(list[j].amount / total * 100) + '%</span>' +
+        '<i class="cbar"><i style="width:' + Math.max(4, Math.round(list[j].amount / max * 100)) + '%;background:' + c.color + '"></i></i></li>';
+    }
+    bars.innerHTML = rows;
+  }
+
+  /* ------------------------------------------------------------- catalog */
+  function renderCatalog() {
+    var tabs = $('catFilter');
+    var html = '<button type="button" class="cattab' + (state.catFilter === 'all' ? ' on' : '') + '" data-cat="all">' + esc(T('catAll')) + '</button>';
+    for (var i = 0; i < D.CATS.length; i++) {
+      html += '<button type="button" class="cattab' + (state.catFilter === D.CATS[i].id ? ' on' : '') + '" data-cat="' + D.CATS[i].id + '">' + esc(D.CATS[i][state.lang] || D.CATS[i].ko) + '</button>';
+    }
+    tabs.innerHTML = html;
+
+    var added = {};
+    for (var a = 0; a < state.items.length; a++) if (state.items[a].sid) added[state.items[a].sid] = true;
+
+    var grid = '';
+    for (var k = 0; k < D.CATALOG.length; k++) {
+      var s = D.CATALOG[k];
+      if (state.catFilter !== 'all' && s.cat !== state.catFilter) continue;
+      var nm = state.lang === 'ko' ? s.ko : s.lat;
+      grid += '<button type="button" class="svcbtn' + (added[s.id] ? ' added' : '') + '" data-sid="' + s.id + '">' +
+        '<i class="svcdot" style="background:' + E.catMeta(s.cat).color + '"></i>' +
+        '<span class="svctx"><span class="svcname">' + esc(nm) + '</span>' +
+        '<span class="svcprice">' + esc(money(s.price)) + '</span></span></button>';
+    }
+    $('catalog').innerHTML = grid;
+
+    var sel = $('fCat'), cur = sel.value || 'etc';
+    var opts = '';
+    for (var o = 0; o < D.CATS.length; o++) {
+      opts += '<option value="' + D.CATS[o].id + '">' + esc(D.CATS[o][state.lang] || D.CATS[o].ko) + '</option>';
+    }
+    sel.innerHTML = opts;
+    sel.value = cur;
+  }
+
+  /* ---------------------------------------------------------------- list */
+  function renderList() {
+    var ul = $('itemList');
+    $('listCount').textContent = String(state.items.length);
+    $('listEmpty').hidden = state.items.length > 0;
+    $('clearAll').hidden = state.items.length === 0;
+    var ds = E.dupIds(state.items);
+    var html = '';
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      var tags = '<span class="badge ' + it.usage + '">' +
+        esc(it.usage === 'rare' ? T('usageRare') : it.usage === 'often' ? T('usageOften') : T('usageSometimes')) + '</span>';
+      if (ds[it.id]) tags += '<span class="badge dup">' + esc(T('actBadgeDup')) + '</span>';
+      var meta = T('rowMonthEq', { money: money(E.monthly(it)) }) + ' · ' +
+        (it.cycle === 'y' ? T('cycleY') : T('rowDay', { day: it.day }));
+      html += '<li class="item"><div class="ileft"><div class="iname"><span class="nm">' + esc(nameOf(it)) + '</span>' + tags + '</div>' +
+        '<div class="imeta">' + esc(meta) + '</div></div>' +
+        '<div class="iright"><span class="iamt">' + esc(E.money(E.yearly(it), state.lang)) + '</span>' +
+        '<button type="button" class="ibtn" data-edit="' + it.id + '" aria-label="' + esc(T('edit') + ' ' + nameOf(it)) + '">✏️</button>' +
+        '<button type="button" class="ibtn" data-del="' + it.id + '" aria-label="' + esc(T('del') + ' ' + nameOf(it)) + '">🗑</button></div></li>';
+    }
+    ul.innerHTML = html;
+  }
+
+  /* ------------------------------------------------------- action board */
+  function renderActions() {
+    var box = $('actionList');
+    var items = state.items;
+    $('actEmpty').hidden = items.length > 0;
+    var t = E.totals(items);
+    $('actMonth').textContent = money(t.month);
+    $('actYear').textContent = money(t.year);
+    if (!items.length) { box.innerHTML = ''; return; }
+
+    var ds = E.dupIds(items);
+    var annualIds = {};
+    var an = E.annualSwitch(items);
+    for (var q = 0; q < an.list.length; q++) annualIds[an.list[q].item.id] = true;
+
+    var sorted = E.sortedForAction(items);
+    var html = '';
+    for (var i = 0; i < sorted.length; i++) {
+      var it = sorted[i];
+      var svc = null;
+      for (var c = 0; c < D.CATALOG.length; c++) if (D.CATALOG[c].id === it.sid) svc = D.CATALOG[c];
+      var kinds = svc ? svc.kind : ['store', 'billing', 'refund'];
+      if (it.cat === 'comms' || it.cat === 'health') kinds = svc ? svc.kind : ['penalty', 'billing'];
+
+      var tags = '';
+      if (it.usage === 'rare') tags += '<span class="badge rare">' + esc(T('actBadgeRare')) + '</span>';
+      if (ds[it.id]) tags += '<span class="badge dup">' + esc(T('actBadgeDup')) + '</span>';
+      if (annualIds[it.id]) tags += '<span class="badge">' + esc(T('actBadgeAnnual')) + '</span>';
+      if (it.usage === 'often' && !ds[it.id]) tags += '<span class="badge">' + esc(T('actBadgeOften')) + '</span>';
+
+      var checks = '';
+      for (var k = 0; k < kinds.length; k++) {
+        var def = D.CHECKS[kinds[k]];
+        if (!def) continue;
+        var d = def[state.lang] || def.ko;
+        checks += '<li><span class="ck" aria-hidden="true">☑</span><div><b>' + esc(d.t) + '</b><p>' + esc(d.d) + '</p></div></li>';
+      }
+
+      var links = '';
+      if (svc && svc.url) {
+        links += '<a class="actlink" href="' + esc(svc.url) + '" rel="noopener">🔗 ' + esc(T('actOpen')) + '</a>';
+      }
+      if (kinds.indexOf('store') >= 0) {
+        links += '<a class="actlink" href="' + esc(D.STORE_URLS.apple) + '" rel="noopener">🍎 ' + esc(T('actStoreApple')) + '</a>' +
+          '<a class="actlink" href="' + esc(D.STORE_URLS.google) + '" rel="noopener">▶️ ' + esc(T('actPlayGoogle')) + '</a>';
+      }
+
+      html += '<div class="card actcard" data-actid="' + it.id + '">' +
+        '<div class="acthead"><div class="actname"><h3>' + esc(nameOf(it)) + '</h3><div class="acttags">' + tags + '</div></div>' +
+        '<span class="actamt">' + esc(money(E.monthly(it))) + '<small>' + esc(T('actYear', { money: money(E.yearly(it)) })) + '</small></span></div>' +
+        '<div class="chkhead">' + esc(T('actChecks')) + '</div>' +
+        '<ul class="actchk">' + (checks || '<li><span class="ck" aria-hidden="true">☑</span><div><p>' + esc(T('actNoCheck')) + '</p></div></li>') + '</ul>' +
+        '<div class="actpath"><span class="plab">' + esc(T('actPath')) + '</span>' + esc(pathText(kinds)) +
+        (links ? '<div class="actlinks">' + links + '</div>' : '') + '</div>' +
+        '<div class="actacts">' +
+        '<button type="button" class="btn ' + (it.cut ? 'on' : 'ghost') + '" data-cut="' + it.id + '" aria-pressed="' + (it.cut ? 'true' : 'false') + '">' + (it.cut ? '✓ ' : '✂️ ') + esc(it.cut ? T('actCutOff') : T('actCutOn')) + '</button>' +
+        '<button type="button" class="btn ghost" data-ics="' + it.id + '">📅 ' + esc(T('actIcs')) + '</button>' +
+        '</div>' +
+        '<div class="actfoot"><span>' + esc(T('actDays', { day: it.day })) + '</span></div>' +
+        '</div>';
+    }
+    box.innerHTML = html + '<p class="actnote">' + esc(T('actSortNote')) + '</p>';
+  }
+
+  function pathText(kinds) {
+    if (kinds.indexOf('store') >= 0) return T('actPathStore');
+    if (kinds.indexOf('penalty') >= 0) return T('actPathTelecom');
+    return T('actPathWeb');
+  }
+
+  /* ------------------------------------------------------------ simulator */
+  function renderSim() {
+    var ul = $('simList');
+    $('simEmpty').hidden = state.items.length > 0;
+    var html = '';
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      html += '<li class="simrow"><button type="button" class="sw" role="switch" aria-checked="' + (it.sim ? 'true' : 'false') +
+        '" data-sw="' + it.id + '" aria-label="' + esc(nameOf(it)) + '"></button>' +
+        '<span class="simlabel"><span class="sn">' + esc(nameOf(it)) + '</span>' +
+        '<span class="sa">' + esc(money(E.monthly(it))) + '</span></span></li>';
+    }
+    ul.innerHTML = html;
+    renderSimResult();
+  }
+
+  function renderSimResult() {
+    var sel = state.items.filter(function (x) { return x.sim; });
+    var saveMonth = 0;
+    for (var i = 0; i < sel.length; i++) saveMonth += E.monthly(sel[i]);
+    var totalM = E.totals(state.items).month;
+    var keep = Math.max(0, totalM - saveMonth);
+
+    $('simYear').textContent = money(saveMonth * 12);
+    $('sim3y').textContent = T('sim3y') + ' ' + money(saveMonth * 36);
+    $('simNoneNote').hidden = sel.length > 0 || !state.items.length;
+    $('simSelMeta').textContent = T('simSel', { n: sel.length, money: money(saveMonth) });
+
+    var maxV = Math.max(totalM, 1);
+    $('simBars').innerHTML =
+      '<div class="brow2"><div class="blab"><span>' + esc(T('simNow')) + '</span><b>' + esc(money(totalM)) + '</b></div>' +
+      '<div class="btrack"><i style="width:100%;background:var(--line2)"></i></div></div>' +
+      '<div class="brow2"><div class="blab"><span>' + esc(T('simKeep')) + '</span><b>' + esc(money(keep)) + '</b></div>' +
+      '<div class="btrack"><i style="width:' + (keep / maxV * 100).toFixed(1) + '%;background:var(--blue)"></i></div></div>' +
+      '<div class="brow2"><div class="blab"><span>' + esc(T('simSave')) + '</span><b>' + esc(money(saveMonth)) + '</b></div>' +
+      '<div class="btrack"><i style="width:' + (saveMonth / maxV * 100).toFixed(1) + '%;background:var(--cyan)"></i></div></div>';
+
+    var q = E.equiv(saveMonth * 12);
+    $('simEq').innerHTML = saveMonth > 0
+      ? '<span>' + esc(T('simEq', { n: E.fmtNum(q.chicken) })) + '</span>'
+      : '';
+  }
+
+  function applySimSel() {
+    var meta = $('simSelMeta');
+    if (!meta) return;
+    var sel = state.items.filter(function (x) { return x.sim; });
+    var m = 0;
+    for (var i = 0; i < sel.length; i++) m += E.monthly(sel[i]);
+    meta.textContent = T('simSel', { n: sel.length, money: money(m) });
+  }
+
+  /* ------------------------------------------------------------- actions */
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    saveUI();
+    var map = { home: 'panel-home', act: 'panel-act', sim: 'panel-sim' };
+    for (var k in map) if (map.hasOwnProperty(k)) $(map[k]).hidden = k !== tab;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (tab === 'act') renderActions();
+    if (tab === 'sim') { renderSim(); }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function downloadBlob(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || 'application/octet-stream' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+      }, 1200);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function checksText(it) {
+    var svc = null;
+    for (var c = 0; c < D.CATALOG.length; c++) if (D.CATALOG[c].id === it.sid) svc = D.CATALOG[c];
+    var kinds = svc ? svc.kind : ['store', 'billing'];
+    var out = [];
+    for (var i = 0; i < kinds.length; i++) {
+      var def = D.CHECKS[kinds[i]];
+      if (def) out.push((def[state.lang] || def.ko).t);
+    }
+    return out.join(' / ');
+  }
+
+  function saveIcs(it) {
+    var ics = E.icsFor(it, state.lang, checksText(it));
+    var ok = downloadBlob('sld-' + E.slug(nameOf(it)) + '.ics', ics, 'text/calendar;charset=utf-8');
+    toast(ok ? T('actIcsDone', { name: nameOf(it) }) : T('actIcsDone', { name: nameOf(it) }));
+  }
+
+  /* ---------------------------------------------------------------- edit */
+  function openEdit(it) {
+    var cats = '';
+    for (var i = 0; i < D.CATS.length; i++) {
+      cats += '<option value="' + D.CATS[i].id + '"' + (D.CATS[i].id === it.cat ? ' selected' : '') + '>' +
+        esc(D.CATS[i][state.lang] || D.CATS[i].ko) + '</option>';
+    }
+    var body =
+      '<div class="frow"><label class="flab" for="eName">' + esc(T('fName')) + '</label>' +
+      '<input class="fin" id="eName" type="text" maxlength="28" value="' + esc(it.name) + '"></div>' +
+      '<div class="frow2"><div class="frow"><label class="flab" for="eAmount">' + esc(T('fAmount')) + '</label>' +
+      '<input class="fin" id="eAmount" type="number" inputmode="numeric" min="0" step="1" value="' + it.amount + '"></div>' +
+      '<div class="frow"><label class="flab" for="eCycle">' + esc(T('fCycle')) + '</label>' +
+      '<select class="fin" id="eCycle"><option value="m"' + (it.cycle === 'm' ? ' selected' : '') + '>' + esc(T('cycleM')) + '</option>' +
+      '<option value="y"' + (it.cycle === 'y' ? ' selected' : '') + '>' + esc(T('cycleY')) + '</option></select></div></div>' +
+      '<div class="frow2"><div class="frow"><label class="flab" for="eDay">' + esc(T('fDay')) + '</label>' +
+      '<input class="fin" id="eDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="' + it.day + '"></div>' +
+      '<div class="frow"><label class="flab" for="eUsage">' + esc(T('fUsage')) + '</label>' +
+      '<select class="fin" id="eUsage">' +
+      '<option value="often"' + (it.usage === 'often' ? ' selected' : '') + '>' + esc(T('usageOften')) + '</option>' +
+      '<option value="sometimes"' + (it.usage === 'sometimes' ? ' selected' : '') + '>' + esc(T('usageSometimes')) + '</option>' +
+      '<option value="rare"' + (it.usage === 'rare' ? ' selected' : '') + '>' + esc(T('usageRare')) + '</option></select></div></div>' +
+      '<div class="frow"><label class="flab" for="eCat">' + esc(T('fCat')) + '</label>' +
+      '<select class="fin" id="eCat">' + cats + '</select></div>' +
+      '<button type="button" class="btn primary wide" id="eSave">' + esc(T('save')) + '</button>';
+
+    openSheet(T('sheetEdit'), body, function (root) {
+      $('eSave').addEventListener('click', function () {
+        var nm = $('eName').value.trim();
+        var amt = Number($('eAmount').value);
+        if (!nm) { toast(T('addNeedName')); $('eName').focus(); return; }
+        if (!(amt > 0)) { toast(T('addNeedAmount')); $('eAmount').focus(); return; }
+        if (nm !== nameOf(it)) { it.name = nm; it.nko = ''; it.nlat = ''; }
+        it.amount = amt;
+        it.cycle = $('eCycle').value;
+        it.day = Number($('eDay').value) || 1;
+        it.usage = $('eUsage').value;
+        it.cat = $('eCat').value;
+        saveItem(it);
+        closeSheet();
+        renderAll();
+        toast(T('saved'));
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- events */
+  function bind() {
+    $('langBtn').addEventListener('click', function () {
+      openSheet(T('langLabel'), '<div class="sheetbody">' + D.LANGS.map(function (l) {
+        return '<button type="button" class="btn ' + (l === state.lang ? 'primary' : 'ghost') + ' wide" data-lang-pick="' + l + '">' +
+          esc(D.LANG_NAME[l]) + '</button>';
+      }).join('') + '</div>', function (root) {
+        root.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-lang-pick]');
+          if (!b) return;
+          closeSheet();
+          setLang(b.getAttribute('data-lang-pick'));
+        });
+      });
+    });
+
+    $('themeBtn').addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveUI();
+      applyTheme();
+    });
+
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+    }
+    $('goAct').addEventListener('click', function () { switchTab('act'); });
+    $('goSim').addEventListener('click', function () { switchTab('sim'); });
+
+    /* 예시 묶음 */
+    function applyPreset(key) {
+      var p = D.PRESETS[key];
+      var have = {};
+      for (var i = 0; i < state.items.length; i++) if (state.items[i].sid) have[state.items[i].sid] = true;
+      var added = 0, skipped = 0;
+      for (var j = 0; j < p.items.length; j++) {
+        var row = p.items[j];
+        if (have[row.sid]) { skipped++; continue; }
+        var svc = null;
+        for (var c = 0; c < D.CATALOG.length; c++) if (D.CATALOG[c].id === row.sid) svc = D.CATALOG[c];
+        if (!svc) continue;
+        addItem({
+          sid: svc.id, nko: svc.ko, nlat: svc.lat, name: svc.ko,
+          amount: svc.price, cycle: 'm', day: row.day, usage: row.usage, cat: svc.cat,
+          sim: row.usage === 'rare'
+        });
+        have[svc.id] = true;
+        added++;
+      }
+      renderAll();
+      if (added) toast(T('presetDone', { n: added }) + (skipped ? T('presetDup', { n: skipped }) : ''));
+      else toast(T('presetDup', { n: skipped }).trim() || T('alreadyIn'));
+    }
+    $('presetOffice').addEventListener('click', function () { applyPreset('office'); });
+    $('presetStudent').addEventListener('click', function () { applyPreset('student'); });
+
+    $('catFilter').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      state.catFilter = b.getAttribute('data-cat');
+      renderCatalog();
+    });
+
+    $('catalog').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sid]');
+      if (!b) return;
+      var sid = b.getAttribute('data-sid');
+      for (var i = 0; i < state.items.length; i++) {
+        if (state.items[i].sid === sid) { toast(T('alreadyIn')); return; }
+      }
+      var svc = null;
+      for (var c = 0; c < D.CATALOG.length; c++) if (D.CATALOG[c].id === sid) svc = D.CATALOG[c];
+      if (!svc) return;
+      var today = new Date().getDate();
+      addItem({
+        sid: svc.id, nko: svc.ko, nlat: svc.lat, name: svc.ko,
+        amount: svc.price, cycle: 'm', day: Math.min(28, today), usage: 'sometimes', cat: svc.cat,
+        sim: false
+      });
+      renderAll();
+      toast(T('added', { name: state.lang === 'ko' ? svc.ko : svc.lat }));
+    });
+
+    $('customToggle').addEventListener('click', function () {
+      var f = $('customForm');
+      f.hidden = !f.hidden;
+      this.setAttribute('aria-expanded', f.hidden ? 'false' : 'true');
+      this.querySelector('span:last-child').textContent = f.hidden ? T('customToggle') : T('customHide');
+      if (!f.hidden) $('fName').focus();
+    });
+
+    $('customForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nm = $('fName').value.trim();
+      var amt = Number($('fAmount').value);
+      if (!nm) { toast(T('addNeedName')); $('fName').focus(); return; }
+      if (!(amt > 0)) { toast(T('addNeedAmount')); $('fAmount').focus(); return; }
+      var it = addItem({
+        name: nm, amount: amt, cycle: $('fCycle').value,
+        day: Number($('fDay').value) || 1, usage: $('fUsage').value, cat: $('fCat').value
+      });
+      $('fName').value = ''; $('fAmount').value = ''; $('fDay').value = '';
+      renderAll();
+      toast(T('added', { name: it.name }));
+    });
+
+    $('itemList').addEventListener('click', function (e) {
+      var ed = e.target.closest('[data-edit]');
+      if (ed) { var it = findItem(ed.getAttribute('data-edit')); if (it) openEdit(it); return; }
+      var del = e.target.closest('[data-del]');
+      if (!del) return;
+      var id = del.getAttribute('data-del');
+      var idx = -1;
+      for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) idx = i;
+      if (idx < 0) return;
+      var removed = state.items[idx];
+      state.items.splice(idx, 1);
+      drop(K_ITEM + id);
+      saveOrder();
+      renderAll();
+      showUndo(T('deleted', { name: nameOf(removed) }), function () {
+        state.items.splice(idx, 0, removed);
+        saveItem(removed);
+        renderAll();
+      });
+    });
+
+    $('clearAll').addEventListener('click', function () {
+      openSheet(T('clearAll'), '<p class="confirmtext">' + esc(T('clearAllAsk')) + '</p>' +
+        '<button type="button" class="btn primary wide" id="clrYes">' + esc(T('clearAllYes')) + '</button>' +
+        '<button type="button" class="btn ghost wide" id="clrNo">' + esc(T('clearAllNo')) + '</button>', function () {
+          $('clrNo').addEventListener('click', closeSheet);
+          $('clrYes').addEventListener('click', function () {
+            var backup = state.items.slice();
+            closeSheet();
+            state.items = [];
+            for (var i = 0; i < backup.length; i++) drop(K_ITEM + backup[i].id);
+            saveOrder();
+            renderAll();
+            showUndo(T('cleared'), function () {
+              state.items = backup;
+              for (var j = 0; j < backup.length; j++) saveItem(backup[j]);
+              renderAll();
+            });
+          });
+        });
+    });
+
+    $('undoBtn').addEventListener('click', function () {
+      var fn = state.undo;
+      hideUndo();
+      if (fn) fn();
+    });
+
+    /* action board */
+    $('actionList').addEventListener('click', function (e) {
+      var cut = e.target.closest('[data-cut]');
+      if (cut) {
+        var it = findItem(cut.getAttribute('data-cut'));
+        if (!it) return;
+        it.cut = !it.cut;
+        it.sim = it.cut;
+        saveItem(it);
+        renderActions();
+        renderSim();
+        if (it.cut) toast(T('actCutDone'));
+        return;
+      }
+      var ic = e.target.closest('[data-ics]');
+      if (ic) {
+        var it2 = findItem(ic.getAttribute('data-ics'));
+        if (it2) saveIcs(it2);
+      }
+    });
+
+    /* simulator */
+    $('simList').addEventListener('click', function (e) {
+      var sw = e.target.closest('[data-sw]');
+      if (!sw) return;
+      var it = findItem(sw.getAttribute('data-sw'));
+      if (!it) return;
+      it.sim = !it.sim;
+      saveItem(it);
+      sw.setAttribute('aria-checked', it.sim ? 'true' : 'false');
+      renderSimResult();
+      renderActions();
+    });
+    $('simAll').addEventListener('click', function () {
+      for (var i = 0; i < state.items.length; i++) state.items[i].sim = true;
+      for (var j = 0; j < state.items.length; j++) saveItem(state.items[j]);
+      renderSim(); renderActions();
+    });
+    $('simNoneBtn').addEventListener('click', function () {
+      for (var i = 0; i < state.items.length; i++) state.items[i].sim = false;
+      for (var j = 0; j < state.items.length; j++) saveItem(state.items[j]);
+      renderSim(); renderActions();
+    });
+
+    /* backup */
+    $('expBtn').addEventListener('click', function () {
+      if (!state.items.length) { toast(T('backupEmpty')); return; }
+      var data = {
+        app: 'sub-leak-detector', version: 1,
+        exported: new Date().toISOString(),
+        items: state.items.map(function (x) {
+          return { id: x.id, name: x.name, sid: x.sid, nko: x.nko, nlat: x.nlat, amount: x.amount,
+            cycle: x.cycle, day: x.day, usage: x.usage, cat: x.cat, cut: x.cut, sim: x.sim };
+        })
+      };
+      var ok = downloadBlob('sub-leak-backup.json', JSON.stringify(data, null, 2), 'application/json');
+      if (!ok) toast(T('backupBad'));
+    });
+
+    $('impFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = null;
+        try { data = JSON.parse(String(reader.result)); } catch (e) { data = null; }
+        if (!data || !Array.isArray(data.items)) { toast(T('backupBad')); return; }
+        var list = [];
+        for (var i = 0; i < data.items.length; i++) {
+          var raw = data.items[i];
+          if (!raw || typeof raw !== 'object') continue;
+          list.push(normalize({
+            id: raw.id || E.uid(), name: String(raw.name || ''), sid: raw.sid || '',
+            nko: raw.nko || '', nlat: raw.nlat || '',
+            amount: Number(raw.amount) || 0, cycle: raw.cycle, day: raw.day,
+            usage: raw.usage, cat: raw.cat, cut: !!raw.cut, sim: raw.sim
+          }));
+        }
+        var old = state.items.slice();
+        state.items = list;
+        for (var k = 0; k < old.length; k++) drop(K_ITEM + old[k].id);
+        for (var m = 0; m < list.length; m++) saveItem(list[m]);
+        saveOrder();
+        renderAll();
+        toast(T('backupOk', { n: list.length }));
+      };
+      reader.readAsText(f);
+      this.value = '';
+    });
+
+    /* AI copy (공개 웹 전용) */
+    var aiCopy = $('aiCopy');
+    if (aiCopy) {
+      aiCopy.addEventListener('click', function () {
+        if (!state.items.length) { toast(T('aiNeed')); return; }
+        var text = E.promptText(state.items, state.lang);
+        var done = function (ok) {
+          if (ok) toast(T('aiCopied'), 3200);
+          else {
+            openSheet(T('aiTitle'), '<p class="confirmtext">' + esc(T('aiCopyFail')) + '</p>' +
+              '<textarea class="fin" id="aiText" rows="10" readonly>' + esc(text) + '</textarea>');
+            var ta = $('aiText');
+            if (ta) { ta.focus(); ta.select(); }
+          }
+        };
+        if (window.__SLDCopy) window.__SLDCopy(text, done);
+        else done(false);
+      });
+    }
+
+    /* modal */
+    $('modalClose').addEventListener('click', closeSheet);
+    $('modalBack').addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+    var tg = $('toast');
+    tg.addEventListener('click', function () { tg.hidden = true; });
+  }
+
+  /* ------------------------------------------------------------------ init */
+  function init() {
+    loadAll();
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.lang = state.lang;
+    bind();
+    applyStaticText();
+    switchTab(state.tab);
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  window.__SLDCopy = function(text, cb){
+    function fallback(){
+      var ok = false;
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }catch(e){ ok = false; }
+      cb(ok);
+    }
+    try{
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+      } else fallback();
+    }catch(e){ fallback(); }
+  };
+})();
+</script>
+<script>
+/* 공개 웹 PWA 도우미 — 같은 출처의 sw.js만 등록한다. 외부 요청 0 · 개인정보 0 */
+(function () {
+  'use strict';
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    var proto = location.protocol;
+    var host = location.hostname;
+    if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>
