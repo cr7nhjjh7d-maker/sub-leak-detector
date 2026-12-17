@@ -1,6 +1,6 @@
 /* Service Worker — 구독 누수 탐지기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'sld-pwa-20261216a';
+var VERSION = 'sld-pwa-20261217b';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
