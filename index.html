@@ -948,11 +948,15 @@ html[data-theme="light"] .bignum { color: #0A7F72; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* ---------- 익명 의견 폼 (2026-12-18) ---------- */
+.feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
+.feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--line, #DDD); background: var(--panel, #FFF); color: var(--ink, #111);
+  font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.feedback .btn-feedback:active { transform: scale(.98); }
+.feedback-note { margin: 0; font-size: 11.5px; color: var(--ink3, #8A8F9E); line-height: 1.55; }
 </style>
-
-
-
-
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -1587,6 +1591,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <p class="note" data-i18n="disclaimer">참고용 계산이에요. 요금·해지 조건은 결제 화면과 서비스 공식 안내에서 확인하세요.</p>
     </section>
   </main>
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfOAtTDsUlto__E55fY79eaxy-kX9yBmU7SMrwjIcm8ZAnO0Q/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n-aria="feedbackAria"><span aria-hidden="true">💬</span><span data-i18n="feedbackBtn">의견 보내기</span></a>
+    <p class="feedback-note" data-i18n="feedbackNote">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 
   <footer class="foot">
     <p data-i18n="footer">로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 요금은 2026년 12월 확인 기준</p>
@@ -1796,6 +1804,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   var STR = {};
 
   STR.ko = {
+      feedbackBtn: '의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일 수집 없음', feedbackAria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)',
     appName: '구독 누수 탐지기',
     tagline: '새는 구독·고정비 진단 · 해지 액션 · 절약 시뮬레이터',
     langLabel: '언어',
@@ -1970,6 +1979,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.en = {
+      feedbackBtn: 'Send feedback', feedbackNote: 'Anonymous Google Form · no login or email collected', feedbackAria: 'Send feedback through an anonymous Google Form (opens in a new tab)',
     appName: 'Subscription Leak Detector',
     tagline: 'Find leaking subscriptions and fixed costs · cancel plan · savings simulator',
     langLabel: 'Language',
@@ -2144,6 +2154,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.ja = {
+      feedbackBtn: 'ご意見を送る', feedbackNote: '匿名の Google フォーム · ログイン・メール収集なし', feedbackAria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）',
     appName: 'サブスク漏れ探知機',
     tagline: '漏れているサブスク・固定費の診断 · 解約アクション · 節約シミュレーター',
     langLabel: '言語',
@@ -2318,6 +2329,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
   };
 
   STR.zh = {
+      feedbackBtn: '发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录信息或邮箱', feedbackAria: '通过匿名 Google 表单发送意见（在新标签页打开）',
     appName: '订阅漏水检测器',
     tagline: '找出漏钱的订阅与固定支出 · 取消行动 · 省钱模拟',
     langLabel: '语言',
@@ -3779,10 +3791,6 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 })();
 
 </script>
-
-
-
-
 <!--PU-BODY-->
 <script id="pu-js">
 window.PU_CFG={"app": "sld", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeBtn"], "consentGate": true, "note": {"ko": "요금제·위약금은 수시로 바뀔 수 있습니다. 실제 해지·환불 조건은 각 서비스의 공식 결제 화면에서 확인하세요.", "en": "Plans and cancellation fees can change at any time. Check the actual cancellation and refund terms on the official payment page of each service.", "ja": "料金プラン・違約金は随時変わる可能性があります。実際の解約・返金条件は各サービスの公式決済画面でご確認ください。", "zh": "资费·违约金可能随时变动。实际解约·退款条件请以各服务的官方支付页面为准。"}};
