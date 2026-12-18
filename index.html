@@ -949,6 +949,11 @@ html[data-theme="light"] .bignum { color: #0A7F72; }
   * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
 
+/* ---------- 결과 화면 하단 응원 1줄 (2026-12-19) ---------- */
+.cheer { margin: 18px 2px 2px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--panel2); color: var(--ink); font-size: 13.5px; line-height: 1.6; font-weight: 600;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+
 /* ---------- 익명 의견 폼 (2026-12-18) ---------- */
 .feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
 .feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
@@ -977,6 +982,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -1522,6 +1540,8 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         </div>
         <button type="button" class="btn ghost danger wide" id="clearAll" hidden><span aria-hidden="true">🗑</span><span data-i18n="clearAll">전체 비우기</span></button>
       </div>
+
+      <p class="cheer" data-i18n="cheer"></p>
     </section>
 
     <!-- ================= 2. 해지·절약 액션 ================= -->
@@ -1963,6 +1983,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     backupEmpty: '내려받을 항목이 없어요.',
 
     footer: '로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 요금은 2026년 12월 확인 기준',
+    cheer: '안 쓰는 구독 하나만 정리해도 1년이면 꽤 큰돈이에요. 하나씩만 끊어 보세요.',
     aiBtn: 'AI 절약 진단 맡기기',
     aiCopied: '진단 프롬프트를 복사했어요. ChatGPT·Gemini에 붙여넣어 보세요.',
     aiCopyFail: '복사가 막혔어요. 아래 창의 글을 길게 눌러 복사해 주세요.',
@@ -2138,6 +2159,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     backupEmpty: 'Nothing to download yet.',
 
     footer: 'No sign-in, no server · everything stays on this device · prices checked December 2026',
+    cheer: 'Cutting just one unused subscription saves real money over a year. Start with one.',
     aiBtn: 'Get an AI savings review',
     aiCopied: 'Prompt copied. Paste it into ChatGPT or Gemini.',
     aiCopyFail: 'Copy was blocked. Long-press the text below and copy it.',
@@ -2313,6 +2335,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     backupEmpty: '保存する項目がありません。',
 
     footer: 'ログイン・サーバーなし · 内容はこの端末だけに保存 · 料金は2026年12月確認時点',
+    cheer: '使っていないサブスクを一つ整理するだけでも、1年で結構な金額になります。まずは一つから。',
     aiBtn: 'AIに節約診断を頼む',
     aiCopied: '診断プロンプトをコピーしました。ChatGPTやGeminiに貼り付けてください。',
     aiCopyFail: 'コピーできませんでした。下の文章を長押ししてコピーしてください。',
@@ -2488,6 +2511,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     backupEmpty: '还没有可下载的项目。',
 
     footer: '无需登录、没有服务器 · 内容只存在这台设备 · 价格为2026年12月核对',
+    cheer: '哪怕只停掉一个不用的订阅，一年下来也是一笔不小的钱。一个个来就好。',
     aiBtn: '让 AI 做省钱诊断',
     aiCopied: '诊断提示已复制，粘贴到 ChatGPT 或 Gemini 即可。',
     aiCopyFail: '复制被阻止了，请长按下面的文字复制。',
@@ -3813,22 +3837,22 @@ window.PU_CFG={"app": "sld", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -4124,7 +4148,9 @@ window.PU_CFG={"app": "sld", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -4220,7 +4246,8 @@ window.PU_CFG={"app": "sld", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -4243,7 +4270,7 @@ window.PU_CFG={"app": "sld", "asOf": "2026-12-17", "hide": ["#langBtn", "#themeB
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
