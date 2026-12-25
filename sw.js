@@ -1,6 +1,8 @@
-/* Service Worker — 구독 누수 탐지기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
+/* Service Worker — 구독 누수 탐지기 & 해지 방어 계산기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'sld-pwa-20261220a';
+var VERSION = 'sld-pwa-20261226a';
+/* 캐시 이름 앞머리: 이 앱(sld-pwa-) + 교체 전 v2 후보(slg-pwa-) 정리 대상 */
+var CACHE_PREFIXES = ['sld-pwa-', 'slg-pwa-'];
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
@@ -13,9 +15,18 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k.indexOf('sld-pwa-') === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) {
+      var mine = CACHE_PREFIXES.some(function (p) { return k.indexOf(p) === 0; });
+      return mine && k !== VERSION;
+    }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
+
+function cachePut(req, r) {
+  try {
+    if (r && r.ok) { var cp = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, cp); }); }
+  } catch (err) {}
+}
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
@@ -26,21 +37,23 @@ self.addEventListener('fetch', function (e) {
 
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (r) {
-      if (r && r.ok) { var cp = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, cp); }); }
+      cachePut(req, r);
       return r;
     }).catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (m) {
-        return m || caches.match('./index.html') || caches.match('./');
+      return caches.open(VERSION).then(function (c) {
+        return c.match('./index.html').then(function (m) { return m || c.match('./'); });
       });
     }));
     return;
   }
 
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (cached) {
-    var net = fetch(req).then(function (r) {
-      if (r && r.ok && r.type === 'basic') { var cp = r.clone(); caches.open(VERSION).then(function (c) { c.put(req, cp); }); }
-      return r;
-    }).catch(function () { return cached; });
-    return cached || net;
+  e.respondWith(caches.open(VERSION).then(function (c) {
+    return c.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (r) {
+        cachePut(req, r);
+        return r;
+      }).catch(function () { return c.match('./index.html'); });
+    });
   }));
 });
