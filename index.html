@@ -741,6 +741,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 .feedback .btn-feedback:active { transform: scale(.98); }
 .feedback-note { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
 
+/* ── 참고용 추정 경고 1줄 — 결과 숫자 바로 위 (2026-12-26) ── */
+.refwarn { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1169,6 +1176,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <div class="hero-total" id="heroTotal">
         <p class="ht-label" data-i18n="diag.heroLabel"></p>
+        <p class="refwarn" data-i18n="diag.refWarn"></p>
         <div class="prev-grid three">
           <div class="prev-box" id="heroMonthlyBox">
             <span data-i18n="diag.heroMonthly"></span>
@@ -1285,6 +1293,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
             <button type="button" class="segbtn" data-slots="2" data-i18n="save.slots2"></button>
           </div>
         </div>
+        <p class="refwarn" data-i18n="diag.refWarn"></p>
         <div class="rows" id="rotRows"></div>
         <svg id="rotSvg" class="cmp-svg" viewBox="0 0 340 112" role="img" aria-label=""></svg>
         <div class="rotcatlist" id="rotCatList"></div>
@@ -1520,6 +1529,7 @@ I18N.ko = {
     "heroLineSave": "연 {save}원을 줄일 수 있어 보여요 — 먼저 정리할 1순위는 아래 추천에 있어요.",
     "heroLineHealthy": "지금은 뚜렷한 누수가 없어요. 연 {yearly}원 지출을 유지 중이에요.",
     "heroNote": "입력값 기준 추정 · 요금 기준일 {asof}",
+    "refWarn": "⚠️ 참고용 추정입니다. 실제 요금·환불 조건과 다를 수 있으니 해지 전 공식 안내에서 꼭 확인하세요.",
     "searchLabel": "구독·프리셋 검색",
     "searchPh": "이름으로 찾기 — 예: 넷플릭스 (음성 검색 가능)",
     "btnAdd": "＋ 구독 추가",
@@ -1917,6 +1927,7 @@ I18N.en = {
     "heroLineSave": "Looks like ₩{save} a year can be saved — the top pick is in the recommendation below.",
     "heroLineHealthy": "No clear leak right now. You’re spending ₩{yearly} a year.",
     "heroNote": "Estimate from your inputs · prices as of {asof}",
+    "refWarn": "⚠️ Estimate only. Actual fees and refund terms may differ — check each official notice before canceling.",
     "searchLabel": "Search subscriptions & presets",
     "searchPh": "Search by name — e.g. Netflix (voice works too)",
     "btnAdd": "+ Add subscription",
@@ -2314,6 +2325,7 @@ I18N.ja = {
     "heroLineSave": "年{save}ウォンほど減らせそうです。最初の1位は下の提案にあります。",
     "heroLineHealthy": "今ははっきりした漏れはありません。年{yearly}ウォンの支出を維持中です。",
     "heroNote": "入力値による推計・料金基準日 {asof}",
+    "refWarn": "⚠️ 参考用の試算です。実際の料金・返金条件と異なるため、解約前に公式案内でご確認ください。",
     "searchLabel": "サブスク・プリセット検索",
     "searchPh": "名前で検索 — 例：Netflix（音声検索も可）",
     "btnAdd": "＋ サブスク追加",
@@ -2711,6 +2723,7 @@ I18N.zh = {
     "heroLineSave": "看起来一年能省 {save} 韩元——第一优先项在下面的推荐里。",
     "heroLineHealthy": "目前没有明显漏钱。你正维持每年 {yearly} 韩元的支出。",
     "heroNote": "按输入值估算 · 价格基准日 {asof}",
+    "refWarn": "⚠️ 仅供参考估算。实际费用与退款条件可能不同，退订前请以官方说明为准。",
     "searchLabel": "搜索订阅·预设",
     "searchPh": "按名称查找——例：Netflix（可语音搜索）",
     "btnAdd": "＋ 添加订阅",

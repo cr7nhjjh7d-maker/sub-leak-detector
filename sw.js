@@ -1,6 +1,6 @@
 /* Service Worker — 구독 누수 탐지기 & 해지 방어 계산기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'sld-pwa-20261226a';
+var VERSION = 'sld-pwa-20261226w';
 /* 캐시 이름 앞머리: 이 앱(sld-pwa-) + 교체 전 v2 후보(slg-pwa-) 정리 대상 */
 var CACHE_PREFIXES = ['sld-pwa-', 'slg-pwa-'];
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
