@@ -748,6 +748,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
 
+/* ── 기준일 경과 경고 배지 — 30일 amber · 60일 이상 red (2026-12-26, 안전 기능 1) ── */
+.asofage { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--warn);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+.asofage.alert { border-left-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.asofage[hidden] { display: none; }
+html:lang(ja) .asofage, html:lang(zh) .asofage { word-break: normal; }
+
+/* ── 공식 기관 직행 버튼 (2026-12-26, 안전 기능 3) ── */
+.offcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 12px 12px; margin-bottom: 12px; }
+.offgrid { display: flex; flex-direction: column; gap: 8px; }
+.offgrid a.offlink { width: 100%; min-height: 48px; text-decoration: none; justify-content: flex-start; text-align: left; }
+.offgrid a.offlink span:last-child { margin-left: auto; color: var(--accent); font-size: 15px; flex: 0 0 auto; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1177,6 +1192,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <div class="hero-total" id="heroTotal">
         <p class="ht-label" data-i18n="diag.heroLabel"></p>
         <p class="refwarn" data-i18n="diag.refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="prev-grid three">
           <div class="prev-box" id="heroMonthlyBox">
             <span data-i18n="diag.heroMonthly"></span>
@@ -1266,6 +1282,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         </div>
       </section>
 
+      <section class="offcard" id="offCard">
+        <h3 class="h3" data-i18n="res.goOfficialTitle"></h3>
+        <p class="hint" data-i18n="res.goOfficialHint"></p>
+        <div class="offgrid">
+          <a class="btn ghost offlink" href="https://www.kca.go.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goKca"></span><span aria-hidden="true">↗</span></a>
+          <a class="btn ghost offlink" href="https://www.ftc.go.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goFtc"></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
       <p class="cheer" id="cheer" data-i18n="cheer"></p>
     </section>
 
@@ -1294,6 +1319,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           </div>
         </div>
         <p class="refwarn" data-i18n="diag.refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="rows" id="rotRows"></div>
         <svg id="rotSvg" class="cmp-svg" viewBox="0 0 340 112" role="img" aria-label=""></svg>
         <div class="rotcatlist" id="rotCatList"></div>
@@ -1453,6 +1479,10 @@ I18N.ko = {
   "sub": "새는 정기결제 · 분기 로테이션 · 해지 방어 1분 점검",
   "navAria": "화면",
   "closeLabel": "닫기",
+  "asOfAge": {
+    "warn": "기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+    "alert": "기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요"
+  },
   "feedback": {
     "btn": "의견 보내기",
     "note": "익명 Google 폼 · 로그인·이메일 수집 없음",
@@ -1462,7 +1492,11 @@ I18N.ko = {
   "aiLead": "아래 구독 지출 목록을 보고 무엇부터 정리할지 순서와 절약 방법을 알려줘.",
   "cup": "{n}잔",
   "res": {
-    "aiBtn": "AI에게 물어보기"
+    "aiBtn": "AI에게 물어보기",
+    "goOfficialTitle": "공식 기관에서 직접 확인",
+    "goOfficialHint": "버튼을 누르면 공식 기관 페이지가 열려요. 실제 요금·약관은 각 서비스와 공식 기관 안내가 기준이에요.",
+    "goKca": "한국소비자원 소비자상담",
+    "goFtc": "공정거래위원회 민원·신고"
   },
   "tab": {
     "diag": "내 구독",
@@ -1851,6 +1885,10 @@ I18N.en = {
   "sub": "Leaking subscriptions · quarterly rotation · cancel defense in 1 min",
   "navAria": "Screens",
   "closeLabel": "Close",
+  "asOfAge": {
+    "warn": "{n} days since the basis date — check for updated figures",
+    "alert": "{n} days since the basis date — rules may have changed; check the official site"
+  },
   "feedback": {
     "btn": "Send feedback",
     "note": "Anonymous Google Form · no login or email collected",
@@ -1860,7 +1898,11 @@ I18N.en = {
   "aiLead": "Look at my subscription spending below and tell me what to cancel first and how to save.",
   "cup": "{n} cups",
   "res": {
-    "aiBtn": "Ask AI"
+    "aiBtn": "Ask AI",
+    "goOfficialTitle": "Check directly at the official site",
+    "goOfficialHint": "Opens the official page. Real prices and terms follow each service and official notice.",
+    "goKca": "Korea Consumer Agency",
+    "goFtc": "Korea Fair Trade Commission"
   },
   "tab": {
     "diag": "My subs",
@@ -2249,6 +2291,10 @@ I18N.ja = {
   "sub": "漏れる定期課金・四半期ローテーション・解約ガードを1分チェック",
   "navAria": "画面",
   "closeLabel": "閉じる",
+  "asOfAge": {
+    "warn": "基準日から{n}日経過 — 最新の基準をご確認ください",
+    "alert": "基準日から{n}日経過 — 制度変更の可能性が高いため、公式サイトで必ず確認してください"
+  },
   "feedback": {
     "btn": "ご意見を送る",
     "note": "匿名の Google フォーム · ログイン・メール収集なし",
@@ -2258,7 +2304,11 @@ I18N.ja = {
   "aiLead": "下のサブスク支出リストを見て、何から整理すべきか順番と節約方法を教えてください。",
   "cup": "{n}杯",
   "res": {
-    "aiBtn": "AIに聞く"
+    "aiBtn": "AIに聞く",
+    "goOfficialTitle": "公式サイトで直接確認",
+    "goOfficialHint": "ボタンを押すと公式ページが開きます。実際の料金・約款は各サービスと公式機関の案内が基準です。",
+    "goKca": "韓国消費者院 消費者相談",
+    "goFtc": "公正取引委員会 申告"
   },
   "tab": {
     "diag": "契約中",
@@ -2647,6 +2697,10 @@ I18N.zh = {
   "sub": "漏掉的定期扣款·季度轮换·退订防守 1 分钟检查",
   "navAria": "页面",
   "closeLabel": "关闭",
+  "asOfAge": {
+    "warn": "距基准日已过 {n} 天 — 建议确认最新标准",
+    "alert": "距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认"
+  },
   "feedback": {
     "btn": "发送意见",
     "note": "匿名 Google 表单 · 不收集登录信息或邮箱",
@@ -2656,7 +2710,11 @@ I18N.zh = {
   "aiLead": "看看下面的订阅支出清单，告诉我应该先处理哪一项以及怎么省。",
   "cup": "{n} 杯",
   "res": {
-    "aiBtn": "问 AI"
+    "aiBtn": "问 AI",
+    "goOfficialTitle": "前往官方机构直接确认",
+    "goOfficialHint": "点击后打开官方页面。实际费用与条款以各服务及官方机构说明为准。",
+    "goKca": "韩国消费者院 消费者咨询",
+    "goFtc": "公正交易委员会 举报"
   },
   "tab": {
     "diag": "我的订阅",
@@ -3440,6 +3498,14 @@ var SUB_ENGINE = (function () {
     return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
   }
 
+  /* 안전 기능 1: 기준일(asOf) 경과 배지 — 30일 이상 warn, 60일 이상 alert, 30일 미만 ok */
+  function asOfAge(asOf, now) {
+    if (!validDate(asOf)) return { days: 0, level: 'ok' };
+    var days = daysBetween(asOf, todayStr((now && typeof now.getFullYear === 'function') ? now : new Date()));
+    if (!(days > 0)) days = 0;
+    return { days: days, level: days >= 60 ? 'alert' : (days >= 30 ? 'warn' : 'ok') };
+  }
+
   /* ── 이름·플랜을 4개 언어 객체로 정리 ── */
   function langObj(v, fallback) {
     var out = { ko: '', en: '', ja: '', zh: '' };
@@ -3812,6 +3878,7 @@ var SUB_ENGINE = (function () {
     validDate: validDate,
     daysBetween: daysBetween,
     todayStr: todayStr,
+    asOfAge: asOfAge,
     _clamp: clamp,
     _r1: r1
   };
@@ -4054,6 +4121,31 @@ var SUB_ENGINE = (function () {
     } catch (e) { return false; }
   }
 
+  /* ── 기준일 경과 배지 (안전 기능 1) · 공식 직행 버튼 새 탭(안전 기능 3) ── */
+  function renderAsOfAge() {
+    var nodes = D.querySelectorAll('.asofage');
+    if (!nodes.length) return;
+    var info = E.asOfAge(DATA.ASOF, new Date());
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (info.level === 'ok') {
+        el.hidden = true; el.textContent = ''; el.className = 'asofage';
+        el.removeAttribute('data-level'); el.removeAttribute('data-days');
+        continue;
+      }
+      el.hidden = false;
+      el.className = 'asofage ' + info.level;
+      el.setAttribute('data-level', info.level);
+      el.setAttribute('data-days', String(info.days));
+      el.textContent = T('asOfAge.' + info.level, { n: info.days });
+    }
+  }
+  function enhanceOfficialLinks() {
+    if (W.__SLG_MINI) return;
+    var links = D.querySelectorAll('a.offlink');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_blank');
+  }
+
   /* ── 정적 문구 ── */
   function applyStatic() {
     var nodes = D.querySelectorAll('[data-i18n]');
@@ -4070,6 +4162,7 @@ var SUB_ENGINE = (function () {
     for (var m = 0; m < pl.length; m++) pl[m].hidden = pl[m].getAttribute('data-lang') !== state.lang;
     var meta = D.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0F1713' : (state.theme === 'sepia' ? '#EDE1C3' : '#EEF2EC'));
+    renderAsOfAge();
   }
   function setLang(lang) {
     if (LANGS.indexOf(lang) < 0) return;
@@ -5176,6 +5269,7 @@ var SUB_ENGINE = (function () {
     loadAll();
     D.documentElement.lang = state.lang;
     D.documentElement.setAttribute('data-theme', state.theme);
+    enhanceOfficialLinks();
     applyStatic();
     bind();
     $('onboard').hidden = state.onboardSeen;
